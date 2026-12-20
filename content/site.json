@@ -10,6 +10,16 @@
     "it": "Paesaggi, strade e la geometria silenziosa dei luoghi lontani."
   },
   "hero": "Namibia/1000255210.jpg",
+  "homeSlides": [
+    "Namibia/1000255210.jpg",
+    "Giappone/IMG_9593.jpeg",
+    "Giappone/IMG_9786.jpeg",
+    "Giappone/IMG_9922.jpeg",
+    "Indonesia/IMG_8706.jpeg"
+  ],
+  "banners": {
+    "about": "Indonesia/IMG_8706.jpeg"
+  },
   "about": {
     "image": [
       "Profile/1000253406.jpg",

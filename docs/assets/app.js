@@ -81,6 +81,8 @@
   const initials = (n) => String(n || '').split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
   const wideOnes = (list) => list.filter((p) => p.w / p.h > 1.2);
   const featuredList = () => { const f = data.photos.filter((p) => p.featured); return f.length ? f : data.photos; };
+  // banner photo of a page: chosen in site.json ("banners"), otherwise one of the featured photos
+  const bannerFor = (pg, n) => (data.site.banners && byId[data.site.banners[pg]]) || pick(n);
   const pick = (n) => { const w = wideOnes(featuredList()); return w.length ? w[n % w.length] : data.photos[0]; };
 
   function sidebar() {
@@ -165,7 +167,8 @@
           <p class="muted">${t('home.empty')}</p></section>` };
       }
       const pool = featuredList();
-      const slides = [hero, ...wideOnes(pool).filter((p) => p !== hero)].slice(0, 5);
+      const chosen = (data.site.homeSlides || []).map((id) => byId[id]).filter(Boolean);
+      const slides = chosen.length ? chosen : [hero, ...wideOnes(pool).filter((p) => p !== hero)].slice(0, 5);
       const wide = wideOnes(pool);
       lists.wide = wide;
       const paras = tr(data.site.about?.text) || [];
@@ -187,7 +190,7 @@
 
     places() {
       document.title = `${t('nav.places')} — ${data.site.name}`;
-      return { banner: banner([pick(0)], t('nav.places'), null, t('places.lead'), 'small'), body: tiles() };
+      return { banner: banner([bannerFor('places', 0)], t('nav.places'), null, t('places.lead'), 'small'), body: tiles() };
     },
 
     place() {
@@ -221,7 +224,7 @@
       const showChips = data.site.exploreFilters === true;
       const shown = showChips && cur ? data.photos.filter((p) => p.tags.includes(cur)) : data.photos;
       return {
-        banner: banner([pick(1)], t('nav.explore'), null, t('explore.lead'), 'small'),
+        banner: banner([bannerFor('explore', 1)], t('nav.explore'), null, t('explore.lead'), 'small'),
         body: `${showChips ? `<div class="chips">${chips.map(([k, label, n]) => `<button class="chip ${k === cur ? 'on' : ''}" data-tag="${esc(k)}">${esc(label)}<small>${n}</small></button>`).join('')}</div>` : ''}
           ${mosaic(shown, 'explore')}`,
       };
@@ -229,7 +232,7 @@
 
     map() {
       document.title = `${t('nav.map')} — ${data.site.name}`;
-      return { banner: banner([pick(2)], t('nav.map'), null, t('map.lead'), 'small'), body: '<div id="map" class="map"></div>' };
+      return { banner: banner([bannerFor('map', 2)], t('nav.map'), null, t('map.lead'), 'small'), body: '<div id="map" class="map"></div>' };
     },
 
     about() {
@@ -238,7 +241,7 @@
       const paras = tr(data.site.about?.text) || [];
       const g = data.gear;
       return {
-        banner: banner([pick(3)], t('nav.about'), null, null, 'small'),
+        banner: banner([bannerFor('about', 3)], t('nav.about'), null, null, 'small'),
         // first photo on the left, the text in the middle, the second photo on the right
         body: `<div class="about ${imgs.length > 1 ? 'three' : ''}">
           ${imgs[0] ? `<div class="about-img first" style="--c:${imgs[0].color}"><img src="${imgs[0].src}" alt="" draggable="false"></div>` : ''}
@@ -260,7 +263,7 @@
       document.title = `${t('nav.contact')} — ${data.site.name}`;
       const c = data.site.contact || {};
       return {
-        banner: banner([pick(4)], t('nav.contact'), null, t('contact.lead'), 'small'),
+        banner: banner([bannerFor('contact', 4)], t('nav.contact'), null, t('contact.lead'), 'small'),
         body: `<div class="contact">
           <form id="contactForm" class="form" novalidate>
             <label>${t('contact.name')}<input name="name" required autocomplete="name"></label>
