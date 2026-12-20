@@ -1,0 +1,9 @@
+node_modules/
+Photos/
+# originals of the profile picture stay private (the site uses a web copy)
+content/*.jpg
+content/*.jpeg
+content/*.png
+# local tools and personal notes
+.claude/
+HOW-TO-SHARE-THE-TEMPLATE.html

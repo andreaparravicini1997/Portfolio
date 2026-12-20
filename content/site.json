@@ -1,0 +1,36 @@
+{
+  "name": "Andrea Parravicini",
+  "description": "Travel, landscape, street and architecture photography by Andrea Parravicini.",
+  "tagline": {
+    "en": "Travel · Landscape · Street",
+    "it": "Viaggi · Paesaggi · Street"
+  },
+  "statement": {
+    "en": "Landscapes, streets and the quiet geometry of faraway places.",
+    "it": "Paesaggi, strade e la geometria silenziosa dei luoghi lontani."
+  },
+  "hero": "Namibia/1000255210.jpg",
+  "about": {
+    "image": "Namibia/1000253669.jpg",
+    "text": {
+      "en": [
+        "I'm Andrea, an Italian photographer who shoots mostly while travelling. Deserts, mountains, islands and cities: I look for the moment when a place reveals its shape. A line of light on a dune, a street that suddenly makes sense, a building that frames the sky.",
+        "Photography isn't my job (yet). It's the way I travel: slower, paying attention, coming home with fewer souvenirs and more pictures. I edit every image with the same palette, so that Namibia, Peru and Indonesia end up telling one single story.",
+        "I'm open to collaborations, editorial projects and print requests. Just write to me."
+      ],
+      "it": [
+        "Sono Andrea, un fotografo italiano che scatta soprattutto in viaggio. Deserti, montagne, isole e città: cerco il momento in cui un luogo rivela la sua forma. Una linea di luce su una duna, una strada che all'improvviso ha senso, un edificio che incornicia il cielo.",
+        "La fotografia non è (ancora) il mio lavoro. È il mio modo di viaggiare: più lento, più attento, tornando a casa con meno souvenir e più immagini. Edito ogni foto con la stessa palette, così che Namibia, Perù e Indonesia finiscano per raccontare un'unica storia.",
+        "Sono aperto a collaborazioni, progetti editoriali e richieste di stampe. Scrivimi."
+      ]
+    }
+  },
+  "extraGear": [
+    "Samsung Galaxy S22"
+  ],
+  "contact": {
+    "email": "",
+    "instagram": "a.parravicini",
+    "formEndpoint": ""
+  }
+}

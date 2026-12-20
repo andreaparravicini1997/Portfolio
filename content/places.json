@@ -1,0 +1,360 @@
+{
+  "places": [
+    {
+      "folder": "Namibia",
+      "slug": "namibia",
+      "title": {
+        "en": "Namibia",
+        "it": "Namibia"
+      },
+      "year": "2026",
+      "coords": [
+        -24.73,
+        15.4
+      ],
+      "intro": {
+        "en": "Red dunes, white salt pans and endless horizons in the Namib desert. A road trip through one of the oldest and emptiest landscapes on Earth.",
+        "it": "Dune rosse, distese di sale bianco e orizzonti infiniti nel deserto del Namib. Un viaggio on the road in uno dei paesaggi più antichi e vuoti della Terra."
+      },
+      "cover": "1000255210.jpg",
+      "photos": {
+        "1000255210.jpg": {
+          "caption": {
+            "en": "Deadvlei",
+            "it": "Deadvlei"
+          },
+          "location": "Namib-Naukluft",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            -24.7593,
+            15.2921
+          ],
+          "featured": true
+        },
+        "1000253669.jpg": {
+          "caption": {
+            "en": "Our shadows on the dune",
+            "it": "Le nostre ombre sulla duna"
+          },
+          "location": "Namib Desert",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": true
+        },
+        "1000253924 (1).jpg": {
+          "caption": {
+            "en": "Springboks",
+            "it": "Springbok"
+          },
+          "location": "Namibia",
+          "tags": [
+            "wildlife"
+          ],
+          "coords": null,
+          "featured": true
+        },
+        "1000253661.jpg": {
+          "caption": {
+            "en": "A car among the dunes",
+            "it": "Un'auto tra le dune"
+          },
+          "location": "Namib Desert",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        }
+      }
+    },
+    {
+      "folder": "Peru",
+      "slug": "peru",
+      "title": {
+        "en": "Peru",
+        "it": "Perù"
+      },
+      "year": "2025",
+      "coords": [
+        -13.53,
+        -71.97
+      ],
+      "intro": {
+        "en": "From the high Andes to the stones of Machu Picchu: thin air, wide skies and the traces of an ancient empire.",
+        "it": "Dalle Ande alle pietre di Machu Picchu: aria rarefatta, cieli immensi e le tracce di un antico impero."
+      },
+      "cover": "1000233367.jpg",
+      "photos": {
+        "1000233367.jpg": {
+          "caption": {
+            "en": "Machu Picchu",
+            "it": "Machu Picchu"
+          },
+          "location": "Cusco Region",
+          "tags": [
+            "landscape",
+            "architecture"
+          ],
+          "coords": [
+            -13.1631,
+            -72.545
+          ],
+          "featured": true
+        },
+        "1000230990 (2).jpg": {
+          "caption": {
+            "en": "Alone in the highlands",
+            "it": "Da solo sull'altopiano"
+          },
+          "location": "Andes",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": true
+        }
+      }
+    },
+    {
+      "folder": "Indonesia",
+      "slug": "indonesia",
+      "title": {
+        "en": "Indonesia",
+        "it": "Indonesia"
+      },
+      "year": "2025",
+      "coords": [
+        -8.5,
+        119.88
+      ],
+      "intro": {
+        "en": "Volcanic islands, pink beaches and ancient temples, between Java and the Komodo archipelago.",
+        "it": "Isole vulcaniche, spiagge rosa e templi antichi, tra Giava e l'arcipelago di Komodo."
+      },
+      "cover": "WhatsApp Image 2025-05-06 at 09.28.06 (1).jpeg",
+      "photos": {
+        "WhatsApp Image 2025-05-06 at 09.28.06 (1).jpeg": {
+          "caption": {
+            "en": "Padar viewpoint",
+            "it": "Il belvedere di Padar"
+          },
+          "location": "Padar Island",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            -8.6585,
+            119.577
+          ],
+          "featured": true
+        },
+        "WhatsApp Image 2025-05-06 at 09.28.05.jpeg": {
+          "caption": {
+            "en": "Boats in the shallows",
+            "it": "Barche sull'acqua bassa"
+          },
+          "location": "Komodo National Park",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "WhatsApp Image 2025-05-06 at 09.28.08 (1).jpeg": {
+          "caption": {
+            "en": "Timor deer on the shore",
+            "it": "Cervo di Timor sulla riva"
+          },
+          "location": "Komodo National Park",
+          "tags": [
+            "wildlife"
+          ],
+          "coords": null,
+          "featured": true
+        },
+        "WhatsApp Image 2025-05-06 at 09.28.06.jpeg": {
+          "caption": {
+            "en": "Pink Beach",
+            "it": "Pink Beach"
+          },
+          "location": "Komodo National Park",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            -8.598,
+            119.516
+          ],
+          "featured": false
+        },
+        "WhatsApp Image 2025-05-06 at 09.28.03 (3).jpeg": {
+          "caption": {
+            "en": "Borobudur",
+            "it": "Borobudur"
+          },
+          "location": "Central Java",
+          "tags": [
+            "architecture"
+          ],
+          "coords": [
+            -7.6079,
+            110.2038
+          ],
+          "featured": false
+        }
+      }
+    },
+    {
+      "folder": "Monza",
+      "slug": "monza",
+      "title": {
+        "en": "Monza",
+        "it": "Monza"
+      },
+      "year": "2026",
+      "coords": [
+        45.6156,
+        9.2811
+      ],
+      "intro": {
+        "en": "Not a journey, but a home race: the Italian Grand Prix at Monza, chasing speed with slow shutter speeds.",
+        "it": "Non un viaggio, ma una gara di casa: il Gran Premio d'Italia a Monza, inseguendo la velocità con tempi lenti."
+      },
+      "cover": "1000286197.jpg.jpeg",
+      "photos": {
+        "1000286197.jpg.jpeg": {
+          "caption": {
+            "en": "Rosso in motion",
+            "it": "Rosso in movimento"
+          },
+          "location": "Autodromo Nazionale Monza",
+          "tags": [
+            "motorsport"
+          ],
+          "coords": null,
+          "featured": true
+        },
+        "1000286198.jpg.jpeg": {
+          "caption": {
+            "en": "Side by side",
+            "it": "Fianco a fianco"
+          },
+          "location": "Autodromo Nazionale Monza",
+          "tags": [
+            "motorsport"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000286205.jpg.jpeg": {
+          "caption": {
+            "en": "Red on grey",
+            "it": "Rosso sul grigio"
+          },
+          "location": "Autodromo Nazionale Monza",
+          "tags": [
+            "motorsport",
+            "bw"
+          ],
+          "coords": null,
+          "featured": false
+        }
+      }
+    },
+    {
+      "folder": "Il Lombardia 2026",
+      "slug": "il-lombardia-2026",
+      "title": {
+        "en": "Il Lombardia",
+        "it": "Il Lombardia"
+      },
+      "year": "2026",
+      "coords": [
+        45.9206,
+        9.2665
+      ],
+      "intro": {
+        "en": "The autumn classic, the last Monument of the season. On the final ramps of the Madonna del Ghisallo, the cyclists' sanctuary above Lake Como: riders flying past, and the people who wait for hours to see them for a few seconds.",
+        "it": "La classica d'autunno, l'ultimo Monumento della stagione. Sugli ultimi tornanti della Madonna del Ghisallo, il santuario dei ciclisti sopra il Lago di Como: i corridori che sfrecciano, e la gente che aspetta ore per vederli passare in pochi secondi."
+      },
+      "cover": "1000290420.jpg.jpeg",
+      "photos": {
+        "1000290420.jpg.jpeg": {
+          "caption": {
+            "en": "The rainbow jersey",
+            "it": "La maglia iridata"
+          },
+          "location": "Madonna del Ghisallo",
+          "tags": [
+            "cycling"
+          ],
+          "coords": null,
+          "featured": true,
+          "trim": true
+        },
+        "1000290419.jpg.jpeg": {
+          "caption": {
+            "en": "Along the lake",
+            "it": "Lungo il lago"
+          },
+          "location": "Madonna del Ghisallo",
+          "tags": [
+            "cycling"
+          ],
+          "coords": null,
+          "featured": false,
+          "trim": true
+        },
+        "1000290421.jpg.jpeg": {
+          "caption": {
+            "en": "Inside the bunch",
+            "it": "Dentro il gruppo"
+          },
+          "location": "Madonna del Ghisallo",
+          "tags": [
+            "cycling"
+          ],
+          "coords": null,
+          "featured": false,
+          "trim": true
+        },
+        "1000290422.jpg.jpeg": {
+          "caption": {
+            "en": "Waiting for the riders",
+            "it": "Aspettando i corridori"
+          },
+          "location": "Madonna del Ghisallo",
+          "tags": [
+            "cycling",
+            "street",
+            "people"
+          ],
+          "coords": null,
+          "featured": true,
+          "trim": true
+        },
+        "1000290423.jpg.jpeg": {
+          "caption": {
+            "en": "Roadside fans",
+            "it": "Tifosi a bordo strada"
+          },
+          "location": "Madonna del Ghisallo",
+          "tags": [
+            "cycling",
+            "street",
+            "people"
+          ],
+          "coords": null,
+          "featured": false,
+          "trim": true
+        }
+      }
+    }
+  ]
+}
