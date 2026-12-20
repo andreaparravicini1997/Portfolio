@@ -186,6 +186,11 @@ async function profilePhoto(value) {
 const hero = ref(site.hero);
 const siteOut = { ...site, hero: photos.some((x) => x.id === hero) ? hero : null,
   about: { ...site.about, photo: await profilePhoto(site.about?.image) } };
+// the email is written encoded, so robots scanning the site for addresses don't find it as plain text
+if (site.contact?.email) {
+  siteOut.contact = { ...site.contact, emailEnc: Buffer.from(site.contact.email, 'utf8').toString('base64') };
+  delete siteOut.contact.email;
+}
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 
 // page titles and descriptions (what Google and link previews show), from site.json

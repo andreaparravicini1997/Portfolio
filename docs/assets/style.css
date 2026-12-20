@@ -119,7 +119,7 @@ main:not(.page-home):not(.page-place) { padding-top: 7rem; }
 .map { height: min(72vh, 760px); min-height: 420px; background: var(--bg-2); border: 1px solid var(--line); }
 .leaflet-container { font-family: var(--sans); background: var(--bg-2); }
 .pin-photo span { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
-.pin-place span { display: block; transform: translate(-50%, -50%); white-space: nowrap; background: var(--fg); color: var(--bg); padding: .3rem .75rem; border-radius: 99px; font: 500 11px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+.pin-place span { display: block; transform: translate(-50%, calc(-50% + var(--dy, 0px))); transition: transform .2s; white-space: nowrap; background: var(--fg); color: var(--bg); padding: .3rem .75rem; border-radius: 99px; font: 500 11px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--bg); color: var(--fg); border-radius: 2px; }
 .leaflet-popup-content { margin: 8px; }
 .map-pop, .leaflet-container a.map-pop { display: block; width: 210px; color: var(--fg); }

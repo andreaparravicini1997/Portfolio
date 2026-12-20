@@ -101,7 +101,7 @@
       <div>© ${new Date().getFullYear()} ${esc(data.site.name)}. ${t('footer.rights')}</div>
       <div class="footer-links">
         ${c.instagram ? `<a href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">${I.ig}<span>@${esc(c.instagram)}</span></a>` : ''}
-        ${c.email ? `<a href="mailto:${esc(c.email)}">${I.mail}<span>${esc(c.email)}</span></a>` : ''}
+        ${contactEmail() ? `<a href="mailto:${esc(contactEmail())}">${I.mail}<span>${esc(contactEmail())}</span></a>` : ''}
       </div>
     </footer>`;
   }
@@ -247,7 +247,7 @@
           <p class="note">${t('contact.prints')}</p>
           <h2>${t('contact.elsewhere')}</h2>
           ${c.instagram ? `<a class="contact-link" href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">${I.ig}@${esc(c.instagram)}</a>` : ''}
-          ${c.email ? `<a class="contact-link" href="mailto:${esc(c.email)}">${I.mail}${esc(c.email)}</a>` : ''}
+          ${contactEmail() ? `<a class="contact-link" href="mailto:${esc(contactEmail())}">${I.mail}${esc(contactEmail())}</a>` : ''}
         </aside></section>`;
     },
   };
@@ -352,16 +352,44 @@
         .addTo(map)
         .bindPopup(`<a href="#" class="map-pop" data-list="map" data-i="${i}"><img src="${p.thumb}" alt=""><strong>${esc(tr(p.caption))}</strong><small>${esc(p.location)}</small></a>`);
     });
+    const placeMarkers = [];
     data.places.filter((p) => p.coords).forEach((p) => {
       pts.push(p.coords);
       const c = byId[p.cover];
-      L.marker(p.coords, { icon: L.divIcon({ className: 'pin-place', html: `<span>${esc(tr(p.title))}</span>`, iconSize: null }) })
+      placeMarkers.push(L.marker(p.coords, { icon: L.divIcon({ className: 'pin-place', html: `<span>${esc(tr(p.title))}</span>`, iconSize: null }) })
         .addTo(map)
-        .bindPopup(`<a href="place.html?p=${p.slug}" class="map-pop"><img src="${c.thumb}" alt=""><strong>${esc(tr(p.title))}</strong><small>${count(p.photos.length)} · ${t('map.open')} →</small></a>`);
+        .bindPopup(`<a href="place.html?p=${p.slug}" class="map-pop"><img src="${c.thumb}" alt=""><strong>${esc(tr(p.title))}</strong><small>${count(p.photos.length)} · ${t('map.open')} →</small></a>`));
     });
+    // Labels of places close to each other (e.g. Monza and Il Lombardia) would overlap:
+    // move a label up or down until it is free. A small dot keeps marking the exact spot.
+    const declutter = () => {
+      const placed = [];
+      [...placeMarkers].sort((a, b) => b.getLatLng().lat - a.getLatLng().lat).forEach((m) => {
+        const root = m.getElement();
+        const el = root && root.querySelector('span');
+        if (!el) return;
+        const pt = map.latLngToContainerPoint(m.getLatLng());
+        const w = el.offsetWidth, h = el.offsetHeight;
+        const box = (dy) => ({ l: pt.x - w / 2 - 4, r: pt.x + w / 2 + 4, t: pt.y - h / 2 + dy - 3, b: pt.y + h / 2 + dy + 3 });
+        const hits = (b) => placed.some((o) => b.l < o.r && b.r > o.l && b.t < o.b && b.b > o.t);
+        let dy = 0;
+        for (let k = 1; hits(box(dy)) && k < 12; k++) dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (h + 6);
+        root.style.setProperty('--dy', `${dy}px`);
+        root.classList.toggle('moved', dy !== 0);
+        placed.push(box(dy));
+      });
+    };
+    map.on('zoomend', declutter);
     if (pts.length) map.fitBounds(pts, { padding: [50, 50], maxZoom: 6 });
     else map.setView([20, 0], 2);
+    declutter();
   }
+
+  // email is stored encoded in the data file, so simple spam robots can't read it
+  const contactEmail = () => {
+    const c = data.site.contact || {};
+    try { return c.emailEnc ? decodeURIComponent(escape(atob(c.emailEnc))) : c.email || ''; } catch { return ''; }
+  };
 
   // ---------------------------------------------------------------- contact form
   async function submitForm(e) {
@@ -372,19 +400,30 @@
     if (!f.reportValidity()) return;
     const fd = Object.fromEntries(new FormData(f));
     if (fd._gotcha) return; // spam bot
-    if (c.formEndpoint) {
+    delete fd._gotcha;
+    const email = contactEmail();
+    // "formsubmit" = free service that forwards the message to your email, no account needed
+    const endpoint = c.formEndpoint === 'formsubmit' ? (email && `https://formsubmit.co/ajax/${email}`) : c.formEndpoint;
+    if (endpoint) {
+      const btn = $('button[type=submit]', f);
+      btn.disabled = true;
+      const payload = { ...fd, _subject: `Portfolio · ${fd.subject} · ${fd.name}`, _replyto: fd.email };
+      if (c.formEndpoint === 'formsubmit') Object.assign(payload, { _template: 'table', _captcha: 'false' });
       try {
-        const r = await fetch(c.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(fd) });
-        if (!r.ok) throw new Error(r.status);
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+        const res = await r.json().catch(() => ({}));
+        if (!r.ok || res.success === false || res.success === 'false') throw new Error(res.message || r.status);
         f.reset();
         msg.textContent = t('contact.sent');
         msg.className = 'form-msg ok';
-      } catch {
+      } catch (err) {
+        console.warn('Contact form:', err.message);
         msg.textContent = t('contact.error');
         msg.className = 'form-msg err';
       }
-    } else if (c.email) {
-      location.href = `mailto:${c.email}?subject=${encodeURIComponent(`[${fd.subject}] ${fd.name}`)}&body=${encodeURIComponent(`${fd.message}\n\n${fd.name} <${fd.email}>`)}`;
+      btn.disabled = false;
+    } else if (email) {
+      location.href = `mailto:${email}?subject=${encodeURIComponent(`[${fd.subject}] ${fd.name}`)}&body=${encodeURIComponent(`${fd.message}\n\n${fd.name} <${fd.email}>`)}`;
     } else {
       msg.textContent = t('contact.notConfigured');
       msg.className = 'form-msg err';
