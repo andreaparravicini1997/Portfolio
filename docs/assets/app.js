@@ -131,14 +131,14 @@
   }
 
   // mosaic: photos of different sizes that fill every gap (used by Explore)
-  function mosaic(photos, key) {
+  function mosaic(photos, key, bigId) {
     lists[key] = photos;
     let sinceBig = 9;
     return `<div class="mosaic-wrap"><div class="mosaic">${photos.map((p, i) => {
       const r = p.w / p.h;
       let cls = r < 0.9 ? 'm-tall' : r > 1.95 ? 'm-pano' : 'm-wide';
       sinceBig++;
-      if (p.featured && sinceBig >= 5 && cls !== 'm-pano') { cls += ' m-big'; sinceBig = 0; }
+      if ((p.featured || p.id === bigId) && sinceBig >= 5 && cls !== 'm-pano') { cls += ' m-big'; sinceBig = 0; }
       return `<a href="#" class="m-item ${cls}" data-list="${key}" data-i="${i}" style="--c:${p.color}">
         <img src="${p.thumb}" alt="${esc(tr(p.caption))}" loading="lazy" decoding="async" draggable="false">
         <span class="g-cap">${esc(tr(p.caption))}${p.location ? `<small>${esc(p.location)}</small>` : ''}</span></a>`;
@@ -204,7 +204,7 @@
       return {
         banner: banner([byId[p.cover]], tr(p.title), [p.year, count(p.photos.length)].filter(Boolean).join(' · '), null, 'place'),
         body: `${tr(p.intro) ? `<p class="intro">${esc(tr(p.intro))}</p>` : ''}
-          ${grid(p.photos.map((id) => byId[id]), 'place')}
+          ${mosaic(p.photos.map((id) => byId[id]), 'place', p.cover)}
           <nav class="pager">
             <a href="place.html?p=${prev.slug}">‹ ${esc(tr(prev.title))}</a>
             <a href="places.html" class="muted">${t('place.all')}</a>
@@ -492,6 +492,7 @@
     if (page === 'map') initMap();
     layoutGrids();
     fillMosaic();
+    fillTiles();
     watchGrids();
     initBanner();
     initWide();
@@ -582,45 +583,96 @@
       if (row.length) { const h = heightFor(sum, row.length); flush(h <= target * 1.9 ? h : target); }
     });
   }
-  // Mosaic: the browser packs the photos tightly, but the very end can leave a gap.
-  // Find empty cells; if any, let the last photo grow to the full width to close it.
+  // Mosaic packing, done here (not by the browser) so that no cell stays empty:
+  // 1) every photo takes the first free spot that fits its size, in order;
+  // 2) any empty cell left is filled by growing a neighbouring photo into it.
   function fillMosaic() {
     $$('.mosaic').forEach((m) => {
       const items = $$('.m-item', m);
-      items.forEach((el) => { el.style.gridColumn = ''; el.style.gridRow = ''; });
-      for (let pass = 0; pass < 4; pass++) {
-        const cs = getComputedStyle(m);
-        const cols = cs.gridTemplateColumns.split(' ').length;
-        const rowH = parseFloat(cs.gridAutoRows), gap = parseFloat(cs.rowGap) || 0;
-        const colW = parseFloat(cs.gridTemplateColumns.split(' ')[0]);
-        if (!rowH || !colW) return;
-        const box = m.getBoundingClientRect();
-        const occ = new Set(); let maxRow = 0, last = null;
-        items.forEach((el) => {
-          const r = el.getBoundingClientRect();
-          const c0 = Math.round((r.left - box.left) / (colW + gap)), c1 = Math.round((r.right - box.left + gap) / (colW + gap));
-          const r0 = Math.round((r.top - box.top) / (rowH + gap)), r1 = Math.round((r.bottom - box.top + gap) / (rowH + gap));
-          for (let y = r0; y < r1; y++) for (let x = c0; x < c1; x++) occ.add(y * 100 + x);
-          if (r1 > maxRow || (r1 === maxRow && last && c0 < last.c0)) { maxRow = Math.max(maxRow, r1); last = { el, c0 }; }
-        });
-        let holes = 0;
-        for (let y = 0; y < maxRow; y++) for (let x = 0; x < cols; x++) if (!occ.has(y * 100 + x)) holes++;
-        if (!holes || !last) return;
-        last.el.style.gridColumn = `span ${cols}`;
-        last.el.style.gridRow = `span ${cols <= 2 ? 2 : Math.round(cols * 2 / 3)}`;
+      const cols = getComputedStyle(m).gridTemplateColumns.split(' ').length;
+      if (!items.length || !cols) return;
+      const size = (el) => {
+        const c = el.classList, big = c.contains('m-big');
+        if (cols <= 2) return c.contains('m-tall') ? [1, 2] : [2, 2];
+        if (c.contains('m-tall')) return big ? [2, 4] : [1, 2];
+        if (c.contains('m-pano')) return [Math.min(3, cols), 2];
+        return big ? [Math.min(4, cols), 4] : [2, 2];
+      };
+      const grid = []; // grid[row][col] = index of the photo, or undefined
+      const free = (r, c) => c >= 0 && c < cols && !(grid[r] && grid[r][c] !== undefined);
+      const put = (i, r, c, w, h) => { for (let y = r; y < r + h; y++) { grid[y] = grid[y] || []; for (let x = c; x < c + w; x++) grid[y][x] = i; } };
+      const pos = items.map((el, i) => {
+        const [w, h] = size(el);
+        for (let r = 0; ; r++) for (let c = 0; c + w <= cols; c++) {
+          let ok = true;
+          for (let y = r; y < r + h && ok; y++) for (let x = c; x < c + w && ok; x++) if (!free(y, x)) ok = false;
+          if (ok) { put(i, r, c, w, h); return { r, c, w, h }; }
+        }
+      });
+      const rows = Math.max(...pos.map((p) => p.r + p.h));
+      const emptyRect = (r0, r1, c0, c1) => { for (let y = r0; y < r1; y++) for (let x = c0; x < c1; x++) if (!free(y, x)) return false; return r0 >= 0 && r1 <= rows && c0 >= 0 && c1 <= cols; };
+      for (let guard = 0; guard < 500; guard++) {
+        let hole = null;
+        for (let y = 0; y < rows && !hole; y++) for (let x = 0; x < cols; x++) if (free(y, x)) { hole = [y, x]; break; }
+        if (!hole) break;
+        const [hy, hx] = hole;
+        // try: photo above grows down, photo on the left grows right, photo on the right grows left, photo below grows up
+        const cands = [];
+        if (hy > 0) cands.push([grid[hy - 1][hx], 'down']);
+        if (hx > 0 && grid[hy]) cands.push([grid[hy][hx - 1], 'right']);
+        if (grid[hy] && grid[hy][hx + 1] !== undefined) cands.push([grid[hy][hx + 1], 'left']);
+        if (grid[hy + 1] && grid[hy + 1][hx] !== undefined) cands.push([grid[hy + 1][hx], 'up']);
+        let done = false;
+        for (const [i, dir] of cands) {
+          if (i === undefined) continue;
+          const p = pos[i];
+          if (dir === 'down' && emptyRect(p.r + p.h, p.r + p.h + 1, p.c, p.c + p.w)) { p.h++; done = true; }
+          else if (dir === 'right' && emptyRect(p.r, p.r + p.h, p.c + p.w, p.c + p.w + 1)) { p.w++; done = true; }
+          else if (dir === 'left' && emptyRect(p.r, p.r + p.h, p.c - 1, p.c)) { p.c--; p.w++; done = true; }
+          else if (dir === 'up' && emptyRect(p.r - 1, p.r, p.c, p.c + p.w)) { p.r--; p.h++; done = true; }
+          if (done) { put(i, p.r, p.c, p.w, p.h); break; }
+        }
+        if (!done) { // last resort: the photo above takes the hole by growing down, whatever its width
+          const i = hy > 0 ? grid[hy - 1][hx] : undefined;
+          if (i === undefined) break;
+          const p = pos[i]; let w0 = hx, w1 = hx + 1;
+          while (w0 > p.c && free(hy, w0 - 1)) w0--;
+          while (w1 < p.c + p.w && free(hy, w1)) w1++;
+          put(i, hy, w0, w1 - w0, 1); // fills only the free part; the photo keeps its own box
+          break;
+        }
       }
+      items.forEach((el, i) => { const p = pos[i]; el.style.gridColumn = `${p.c + 1} / span ${p.w}`; el.style.gridRow = `${p.r + 1} / span ${p.h}`; });
+    });
+  }
+
+  // Place tiles: if the last row is not full, its tiles get wider (same height) to fill it
+  function fillTiles() {
+    $$('.tiles').forEach((g) => {
+      const tiles = $$('.tile', g);
+      tiles.forEach((el) => { el.style.gridColumn = ''; el.style.aspectRatio = ''; });
+      const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length;
+      const rest = tiles.length % cols;
+      if (!rest || cols < 2) return;
+      const last = tiles.slice(-rest);
+      const base = Math.floor(cols / rest), extra = cols % rest;
+      last.forEach((el, k) => {
+        const span = base + (k < extra ? 1 : 0);
+        el.style.gridColumn = `span ${span}`;
+        el.style.aspectRatio = `${4 * span} / 5`;
+      });
     });
   }
 
   let resizeTimer;
-  const relayout = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layoutGrids(); fillMosaic(); }, 80); };
+  const relayout = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layoutGrids(); fillMosaic(); fillTiles(); }, 80); };
   window.addEventListener('resize', relayout);
   // the gallery width can change after the first layout (fonts, scrollbar, window size): redo the rows
   const seenW = new WeakMap(); // react to width changes only (height changes come from our own layout)
   const gridWatch = window.ResizeObserver ? new ResizeObserver((entries) => {
     if (entries.some((e) => Math.round(e.contentRect.width) !== seenW.get(e.target) && seenW.set(e.target, Math.round(e.contentRect.width)))) relayout();
   }) : null;
-  const watchGrids = () => { if (gridWatch) { gridWatch.disconnect(); $$('.grid, .mosaic').forEach((g) => gridWatch.observe(g)); } };
+  const watchGrids = () => { if (gridWatch) { gridWatch.disconnect(); $$('.grid, .mosaic, .tiles').forEach((g) => gridWatch.observe(g)); } };
 
 
   // open lightbox from any grid / map popup (event delegation)
