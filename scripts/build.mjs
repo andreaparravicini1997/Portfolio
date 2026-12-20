@@ -52,7 +52,8 @@ function readJSON(f, def) {
 }
 
 const fmtShutter = (t) => (!t ? null : t >= 1 ? `${+t.toFixed(1)}s` : `1/${Math.round(1 / t)}s`);
-const PHONES = [[/^SM-S901/, 'Samsung Galaxy S22'], [/^SM-S906/, 'Samsung Galaxy S22+'], [/^SM-S908/, 'Samsung Galaxy S22 Ultra']];
+const PHONES = [[/^SM-S901/, 'Samsung Galaxy S22'], [/^SM-S906/, 'Samsung Galaxy S22+'], [/^SM-S908/, 'Samsung Galaxy S22 Ultra'],
+  [/^SM-G965/, 'Samsung Galaxy S9+'], [/^SM-G960/, 'Samsung Galaxy S9'], [/^OM-3$/, 'OM System OM-3'], [/^OM-1/, 'OM System OM-1']];
 function cameraName(make, model) {
   if (!model) return null;
   for (const [re, name] of PHONES) if (re.test(model)) return name;
@@ -66,7 +67,10 @@ let changed = false;
 
 // ---- 1. discover folders and photos -------------------------------------
 fs.mkdirSync(SRC, { recursive: true });
-const folders = fs.readdirSync(SRC, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+// "Profile" is a special folder: pictures of you for the About page, not a gallery
+const PROFILE_DIR = 'Profile';
+const folders = fs.readdirSync(SRC, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && d.name.toLowerCase() !== PROFILE_DIR.toLowerCase()).map((d) => d.name);
 for (const folder of folders) {
   let p = data.places.find((x) => x.folder === folder);
   if (!p) {
@@ -77,6 +81,11 @@ for (const folder of folders) {
     console.log(`+ new place: ${folder}`);
   }
   const files = fs.readdirSync(path.join(SRC, folder)).filter((f) => IMG_EXT.test(f)).sort();
+  // photos deleted from the folder are removed from places.json too
+  for (const f of Object.keys(p.photos)) {
+    if (!files.includes(f)) { delete p.photos[f]; changed = true; console.log(`- removed (file no longer in folder): ${folder}/${f}`); }
+  }
+  if (p.cover && !files.includes(p.cover)) { p.cover = ''; changed = true; }
   for (const f of files) {
     if (!p.photos[f]) {
       p.photos[f] = { caption: { en: '', it: '' }, location: '', tags: [], coords: null, featured: false };
@@ -103,6 +112,7 @@ for (const p of data.places) {
   if (!folders.includes(p.folder)) { console.warn(`! folder not found, skipped: Photos/${p.folder}`); continue; }
   const ids = [];
   for (const [file, meta] of Object.entries(p.photos)) {
+    if (meta.hidden) continue; // "hidden": true keeps a photo out of the site (e.g. a duplicate)
     const src = path.join(SRC, p.folder, file);
     if (!fs.existsSync(src)) { console.warn(`! file not found, skipped: ${p.folder}/${file}`); continue; }
     const name = slugify(file);
@@ -131,14 +141,17 @@ for (const p of data.places) {
     const dims = await sharp(path.join(OUT, out.full)).metadata();
     const { dominant } = await sharp(path.join(OUT, out.thumb)).stats();
     const e = (await exifr.parse(src, { gps: true }).catch(() => null)) || {};
-    const gps = e.latitude != null && e.longitude != null ? [+e.latitude.toFixed(5), +e.longitude.toFixed(5)] : null;
+    const okGps = Number.isFinite(e.latitude) && Number.isFinite(e.longitude) && !(e.latitude === 0 && e.longitude === 0);
+    const gps = okGps ? [+e.latitude.toFixed(5), +e.longitude.toFixed(5)] : null;
+    // phones write their built-in camera as "lens" (e.g. "Galaxy S22 Rear Wide Camera"): not a real lens
+    const lens = e.LensModel && !/rear|front|camera|samsung|iphone/i.test(e.LensModel) ? e.LensModel : null;
     photos.push({
       id, place: p.slug, src: out.full, thumb: out.thumb, w: dims.width, h: dims.height,
       color: `rgb(${dominant.r},${dominant.g},${dominant.b})`,
       caption: meta.caption || {}, location: meta.location || '', tags: meta.tags || [],
       coords: meta.coords || gps, featured: !!meta.featured,
       exif: {
-        camera: cameraName(e.Make, e.Model), lens: e.LensModel || null,
+        camera: cameraName(e.Make, e.Model), lens,
         focal: e.FocalLength ? `${Math.round(e.FocalLength)}mm` : null,
         aperture: e.FNumber ? `f/${+e.FNumber.toFixed(1)}` : null,
         shutter: fmtShutter(e.ExposureTime), iso: e.ISO ? `ISO ${e.ISO}` : null,
@@ -166,12 +179,14 @@ for (const extra of site.extraGear || []) if (!gear.cameras.includes(extra)) gea
 //   "Japan/IMG_0012.jpg"     → one of the portfolio photos
 async function profilePhoto(value) {
   if (!value) return null;
-  if (value.includes('/')) {
+  const inProfileDir = value.toLowerCase().startsWith(PROFILE_DIR.toLowerCase() + '/');
+  if (value.includes('/') && !inProfileDir) {
     const ph = photos.find((x) => x.id === ref(value));
     return ph ? { src: ph.src, color: ph.color } : null;
   }
-  const src = path.join(ROOT, 'content', value);
-  if (!fs.existsSync(src)) { console.warn(`! profile picture not found: content/${value}`); return null; }
+  // "Profile/me.jpg" → Photos/Profile/me.jpg ; "profile.jpg" → content/profile.jpg
+  const src = inProfileDir ? path.join(SRC, value) : path.join(ROOT, 'content', value);
+  if (!fs.existsSync(src)) { console.warn(`! profile picture not found: ${path.relative(ROOT, src)}`); return null; }
   const rel = `img/profile-${slugify(value)}.webp`;
   const dst = path.join(OUT, rel);
   expected.add(path.normalize(dst));
@@ -184,6 +199,14 @@ async function profilePhoto(value) {
   return { src: rel, color: `rgb(${dominant.r},${dominant.g},${dominant.b})` };
 }
 
+// About text can also be written in plain text files: content/about-en.txt and content/about-it.txt
+// (one paragraph per block, separated by an empty line). They win over the text in site.json.
+for (const l of ['en', 'it']) {
+  const tf = path.join(ROOT, 'content', `about-${l}.txt`);
+  if (!fs.existsSync(tf)) continue;
+  const paras = fs.readFileSync(tf, 'utf8').replace(/^\uFEFF/, '').replace(/^\s*\[[\s\S]*?\]\s*/, '').split(/\r?\n\s*\r?\n/).map((x) => x.replace(/\s*\r?\n\s*/g, ' ').trim()).filter(Boolean);
+  if (paras.length) { site.about = site.about || {}; site.about.text = { ...(site.about.text || {}), [l]: paras }; }
+}
 const hero = ref(site.hero);
 const siteOut = { ...site, hero: photos.some((x) => x.id === hero) ? hero : null,
   about: { ...site.about, photo: await profilePhoto(site.about?.image) } };

@@ -1,13 +1,321 @@
 {
   "places": [
     {
+      "folder": "Giappone",
+      "slug": "giappone",
+      "title": {
+        "en": "Japan",
+        "it": "Giappone"
+      },
+      "year": "2026",
+      "coords": [
+        36.2,
+        138.25
+      ],
+      "intro": {
+        "en": "Autumn in Japan, from Tokyo to Osaka: red maples, Mount Fuji appearing between the clouds, quiet temples and loud streets.",
+        "it": "Autunno in Giappone, da Tokyo a Osaka: aceri rossi, il Fuji che compare tra le nuvole, templi silenziosi e strade rumorose."
+      },
+      "cover": "IMG_9551(1).jpeg",
+      "photos": {
+        "IMG_9276.jpeg": {
+          "caption": {
+            "en": "Koi",
+            "it": "Koi"
+          },
+          "location": "Tokyo",
+          "tags": [
+            "wildlife"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "IMG_9281.jpeg": {
+          "caption": {
+            "en": "Vending machines",
+            "it": "Distributori automatici"
+          },
+          "location": "Asakusa, Tokyo",
+          "tags": [
+            "street"
+          ],
+          "coords": [
+            35.7148,
+            139.7967
+          ],
+          "featured": false
+        },
+        "IMG_9430.jpeg": {
+          "caption": {
+            "en": "Level crossing",
+            "it": "Passaggio a livello"
+          },
+          "location": "Tokyo",
+          "tags": [
+            "street"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "IMG_9467.jpeg": {
+          "caption": {
+            "en": "Tokyo Tower in autumn",
+            "it": "La Tokyo Tower in autunno"
+          },
+          "location": "Tokyo",
+          "tags": [
+            "architecture"
+          ],
+          "coords": [
+            35.6586,
+            139.7454
+          ],
+          "featured": false
+        },
+        "IMG_9491.jpeg": {
+          "caption": {
+            "en": "Tokyo Tower from the street",
+            "it": "La Tokyo Tower dalla strada"
+          },
+          "location": "Tokyo",
+          "tags": [
+            "architecture",
+            "street"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "20261201_102543.jpeg": {
+          "caption": {
+            "en": "Fuji",
+            "it": "Fuji"
+          },
+          "location": "Lake Kawaguchi",
+          "tags": [
+            "landscape",
+            "bw"
+          ],
+          "coords": null,
+          "featured": true
+        },
+        "IMG_9548.jpeg": {
+          "caption": {
+            "en": "Fuji and red maples",
+            "it": "Il Fuji e gli aceri rossi"
+          },
+          "location": "Lake Kawaguchi",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            35.5163,
+            138.7519
+          ],
+          "featured": false
+        },
+        "IMG_9551(1).jpeg": {
+          "caption": {
+            "en": "Under the trees",
+            "it": "Sotto gli alberi"
+          },
+          "location": "Lake Kawaguchi",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": [
+            35.517,
+            138.753
+          ],
+          "featured": false
+        },
+        "IMG_9577 (3).jpeg": {
+          "caption": {
+            "en": "Fuji above the town",
+            "it": "Il Fuji sopra il paese"
+          },
+          "location": "Fujikawaguchiko",
+          "tags": [
+            "landscape",
+            "street"
+          ],
+          "coords": [
+            35.4977,
+            138.7685
+          ],
+          "featured": false
+        },
+        "IMG_9593.jpeg": {
+          "caption": {
+            "en": "Chureito Pagoda",
+            "it": "La pagoda Chureito"
+          },
+          "location": "Fujiyoshida",
+          "tags": [
+            "architecture",
+            "landscape",
+            "bw"
+          ],
+          "coords": [
+            35.5012,
+            138.8016
+          ],
+          "featured": true
+        },
+        "IMG_9661.jpeg": {
+          "caption": {
+            "en": "In motion",
+            "it": "In movimento"
+          },
+          "location": "Japan",
+          "tags": [
+            "street"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "IMG_9786.jpeg": {
+          "caption": {
+            "en": "Fushimi Inari",
+            "it": "Fushimi Inari"
+          },
+          "location": "Kyoto",
+          "tags": [
+            "architecture"
+          ],
+          "coords": [
+            34.9671,
+            135.7727
+          ],
+          "featured": true
+        },
+        "IMG_9810.jpeg": {
+          "caption": {
+            "en": "Kimono",
+            "it": "Kimono"
+          },
+          "location": "Kyoto",
+          "tags": [
+            "street",
+            "people"
+          ],
+          "coords": [
+            35.0037,
+            135.7751
+          ],
+          "featured": false
+        },
+        "IMG_9839.jpeg": {
+          "caption": {
+            "en": "A pagoda between the cedars",
+            "it": "Una pagoda tra i cedri"
+          },
+          "location": "Kiyomizu-dera, Kyoto",
+          "tags": [
+            "architecture",
+            "landscape"
+          ],
+          "coords": [
+            34.9949,
+            135.785
+          ],
+          "featured": false
+        },
+        "IMG_9860.jpeg": {
+          "caption": {
+            "en": "Yasaka Pagoda",
+            "it": "La pagoda Yasaka"
+          },
+          "location": "Higashiyama, Kyoto",
+          "tags": [
+            "architecture",
+            "street"
+          ],
+          "coords": [
+            34.9985,
+            135.7794
+          ],
+          "featured": false
+        },
+        "IMG_9881 (1).jpeg": {
+          "caption": {
+            "en": "Koi and maple leaves",
+            "it": "Koi e foglie d'acero"
+          },
+          "location": "Kyoto",
+          "tags": [
+            "wildlife"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "IMG_9922.jpeg": {
+          "caption": {
+            "en": "The deer of Nara",
+            "it": "I cervi di Nara"
+          },
+          "location": "Nara",
+          "tags": [
+            "wildlife"
+          ],
+          "coords": [
+            34.6812,
+            135.8484
+          ],
+          "featured": true
+        },
+        "20261206_102818.jpeg": {
+          "caption": {
+            "en": "Market street",
+            "it": "Al mercato"
+          },
+          "location": "Osaka",
+          "tags": [
+            "street",
+            "bw",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "20261207_140920 (1).jpeg": {
+          "caption": {
+            "en": "Behind the counter",
+            "it": "Dietro il bancone"
+          },
+          "location": "Osaka",
+          "tags": [
+            "street",
+            "bw",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "20261207_160329.jpeg": {
+          "caption": {
+            "en": "Dotonbori",
+            "it": "Dotonbori"
+          },
+          "location": "Osaka",
+          "tags": [
+            "street",
+            "architecture",
+            "bw"
+          ],
+          "coords": null,
+          "featured": false
+        }
+      }
+    },
+    {
       "folder": "Namibia",
       "slug": "namibia",
       "title": {
         "en": "Namibia",
         "it": "Namibia"
       },
-      "year": "2026",
+      "year": "2025 · 2026",
       "coords": [
         -24.73,
         15.4
@@ -18,6 +326,123 @@
       },
       "cover": "1000255210.jpg",
       "photos": {
+        "1000251670.jpg": {
+          "caption": {
+            "en": "Savannah",
+            "it": "Savana"
+          },
+          "location": "Namibia",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000251684.jpg": {
+          "caption": {
+            "en": "Sunset",
+            "it": "Tramonto"
+          },
+          "location": "Namibia",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000251819.jpg": {
+          "caption": {
+            "en": "The road ahead",
+            "it": "La strada davanti"
+          },
+          "location": "Namibia",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000251820.jpg": {
+          "caption": {
+            "en": "Wild horses",
+            "it": "Cavalli selvaggi"
+          },
+          "location": "Garub, near Aus",
+          "tags": [
+            "wildlife",
+            "landscape"
+          ],
+          "coords": [
+            -26.6,
+            16
+          ],
+          "featured": true
+        },
+        "1000251900.jpg": {
+          "caption": {
+            "en": "Last light",
+            "it": "Ultima luce"
+          },
+          "location": "Namibia",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000252759.jpg": {
+          "caption": {
+            "en": "D707",
+            "it": "D707"
+          },
+          "location": "D707, southern Namibia",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000252779.jpg": {
+          "caption": {
+            "en": "Red line",
+            "it": "Linea rossa"
+          },
+          "location": "Namib Desert",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000253106.jpg": {
+          "caption": {
+            "en": "Alone in the valley",
+            "it": "Soli nella valle"
+          },
+          "location": "Namib Desert",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000253109 (1).jpg": {
+          "caption": {
+            "en": "On the ridge",
+            "it": "Sulla cresta"
+          },
+          "location": "Sossusvlei",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": [
+            -24.73,
+            15.33
+          ],
+          "featured": false
+        },
         "1000255210.jpg": {
           "caption": {
             "en": "Deadvlei",
@@ -32,6 +457,72 @@
             15.2921
           ],
           "featured": true
+        },
+        "1000253298.jpg": {
+          "caption": {
+            "en": "Room with a view",
+            "it": "Camera con vista"
+          },
+          "location": "Namibia",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000253299.jpg": {
+          "caption": {
+            "en": "Breakfast in the desert",
+            "it": "Colazione nel deserto"
+          },
+          "location": "Namibia",
+          "tags": [
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000253661.jpg": {
+          "caption": {
+            "en": "A car among the dunes",
+            "it": "Un'auto tra le dune"
+          },
+          "location": "Namib Desert",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000253663.jpg": {
+          "caption": {
+            "en": "Where the dunes meet the ocean",
+            "it": "Dove le dune incontrano l'oceano"
+          },
+          "location": "Sandwich Harbour",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            -23.37,
+            14.5
+          ],
+          "featured": true
+        },
+        "1000253662.jpg": {
+          "caption": {
+            "en": "Fishermen",
+            "it": "Pescatori"
+          },
+          "location": "Atlantic coast",
+          "tags": [
+            "street",
+            "bw",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
         },
         "1000253669.jpg": {
           "caption": {
@@ -56,14 +547,29 @@
             "wildlife"
           ],
           "coords": null,
-          "featured": true
+          "featured": false
         },
-        "1000253661.jpg": {
+        "1000253664.jpg": {
           "caption": {
-            "en": "A car among the dunes",
-            "it": "Un'auto tra le dune"
+            "en": "Spitzkoppe",
+            "it": "Spitzkoppe"
           },
-          "location": "Namib Desert",
+          "location": "Erongo",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            -21.83,
+            15.18
+          ],
+          "featured": false
+        },
+        "1000253666.jpg": {
+          "caption": {
+            "en": "Backlight",
+            "it": "Controluce"
+          },
+          "location": "Spitzkoppe",
           "tags": [
             "landscape"
           ],
@@ -85,11 +591,190 @@
         -71.97
       ],
       "intro": {
-        "en": "From the high Andes to the stones of Machu Picchu: thin air, wide skies and the traces of an ancient empire.",
-        "it": "Dalle Ande alle pietre di Machu Picchu: aria rarefatta, cieli immensi e le tracce di un antico impero."
+        "en": "From the Pacific coast to the high Andes: desert dunes, mountains striped with colour, and the stones of Machu Picchu.",
+        "it": "Dalla costa del Pacifico alle Ande: dune nel deserto, montagne a strisce di colore e le pietre di Machu Picchu."
       },
       "cover": "1000233367.jpg",
       "photos": {
+        "1000230248.jpg": {
+          "caption": {
+            "en": "A boat in the fog",
+            "it": "Una barca nella nebbia"
+          },
+          "location": "Paracas",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000230257.jpg": {
+          "caption": {
+            "en": "Where the desert ends",
+            "it": "Dove finisce il deserto"
+          },
+          "location": "Paracas",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            -13.86,
+            -76.3
+          ],
+          "featured": false
+        },
+        "1000230260.jpg": {
+          "caption": {
+            "en": "Dunes",
+            "it": "Dune"
+          },
+          "location": "Huacachina",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            -14.087,
+            -75.763
+          ],
+          "featured": false
+        },
+        "1000230616.jpg": {
+          "caption": {
+            "en": "Blue and orange",
+            "it": "Blu e arancione"
+          },
+          "location": "Santa Catalina, Arequipa",
+          "tags": [
+            "architecture"
+          ],
+          "coords": [
+            -16.3953,
+            -71.537
+          ],
+          "featured": true
+        },
+        "1000230990 (2).jpg": {
+          "caption": {
+            "en": "Alone in the highlands",
+            "it": "Da solo sull'altopiano"
+          },
+          "location": "Andes",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000231010.jpg": {
+          "caption": {
+            "en": "Under the Milky Way",
+            "it": "Sotto la Via Lattea"
+          },
+          "location": "Andes",
+          "tags": [
+            "landscape",
+            "night",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000232168.jpg": {
+          "caption": {
+            "en": "Rainbow Mountain",
+            "it": "Montagna Arcobaleno"
+          },
+          "location": "Vinicunca",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": [
+            -13.8693,
+            -71.303
+          ],
+          "featured": true
+        },
+        "1000232169.jpg": {
+          "caption": {
+            "en": "Red Valley",
+            "it": "Valle Rossa"
+          },
+          "location": "Vinicunca",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            -13.862,
+            -71.311
+          ],
+          "featured": false
+        },
+        "1000232172.jpg": {
+          "caption": {
+            "en": "Looking at the glacier",
+            "it": "Guardando il ghiacciaio"
+          },
+          "location": "Ausangate",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000232174.jpg": {
+          "caption": {
+            "en": "The Red Valley from above",
+            "it": "La Valle Rossa dall'alto"
+          },
+          "location": "Vinicunca",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000232183.jpg": {
+          "caption": {
+            "en": "On the ridge",
+            "it": "Sulla cresta"
+          },
+          "location": "Vinicunca",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000232386.jpg": {
+          "caption": {
+            "en": "Through the arch",
+            "it": "Attraverso l'arco"
+          },
+          "location": "Andes",
+          "tags": [
+            "architecture"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000232613.jpg": {
+          "caption": {
+            "en": "White horse",
+            "it": "Cavallo bianco"
+          },
+          "location": "Andes",
+          "tags": [
+            "wildlife",
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
         "1000233367.jpg": {
           "caption": {
             "en": "Machu Picchu",
@@ -106,18 +791,18 @@
           ],
           "featured": true
         },
-        "1000230990 (2).jpg": {
+        "1000233375.jpg": {
           "caption": {
-            "en": "Alone in the highlands",
-            "it": "Da solo sull'altopiano"
+            "en": "Looking at Machu Picchu",
+            "it": "Guardando Machu Picchu"
           },
-          "location": "Andes",
+          "location": "Machu Picchu",
           "tags": [
             "landscape",
             "people"
           ],
           "coords": null,
-          "featured": true
+          "featured": false
         }
       }
     },
@@ -128,18 +813,100 @@
         "en": "Indonesia",
         "it": "Indonesia"
       },
-      "year": "2025",
+      "year": "2025 · 2026",
       "coords": [
-        -8.5,
-        119.88
+        -5.5,
+        118
       ],
       "intro": {
-        "en": "Volcanic islands, pink beaches and ancient temples, between Java and the Komodo archipelago.",
-        "it": "Isole vulcaniche, spiagge rosa e templi antichi, tra Giava e l'arcipelago di Komodo."
+        "en": "Two trips: volcanoes and temples in Java, the islands of Komodo, and the quiet sea of North Sulawesi.",
+        "it": "Due viaggi: vulcani e templi a Giava, le isole di Komodo e il mare tranquillo del Nord Sulawesi."
       },
-      "cover": "WhatsApp Image 2025-05-06 at 09.28.06 (1).jpeg",
+      "cover": "1000204528.jpg",
       "photos": {
-        "WhatsApp Image 2025-05-06 at 09.28.06 (1).jpeg": {
+        "1000203008.jpg": {
+          "caption": {
+            "en": "Waterfall",
+            "it": "Cascata"
+          },
+          "location": "Java",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000203743.jpg": {
+          "caption": {
+            "en": "Waiting for sunrise",
+            "it": "Aspettando l'alba"
+          },
+          "location": "Mount Bromo",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": [
+            -7.9425,
+            112.953
+          ],
+          "featured": false
+        },
+        "1000203928 (1).jpg": {
+          "caption": {
+            "en": "Borobudur",
+            "it": "Borobudur"
+          },
+          "location": "Central Java",
+          "tags": [
+            "architecture"
+          ],
+          "coords": [
+            -7.6079,
+            110.2038
+          ],
+          "featured": false
+        },
+        "1000204097.jpg": {
+          "caption": {
+            "en": "Island",
+            "it": "Isola"
+          },
+          "location": "Komodo National Park",
+          "tags": [
+            "landscape"
+          ],
+          "coords": [
+            -8.4975,
+            119.7616
+          ],
+          "featured": false
+        },
+        "1000204100 (1).jpg": {
+          "caption": {
+            "en": "Boats in the shallows",
+            "it": "Barche sull'acqua bassa"
+          },
+          "location": "Komodo National Park",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000204524.jpg": {
+          "caption": {
+            "en": "Padar after sunset",
+            "it": "Padar dopo il tramonto"
+          },
+          "location": "Padar Island",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000204528.jpg": {
           "caption": {
             "en": "Padar viewpoint",
             "it": "Il belvedere di Padar"
@@ -154,19 +921,7 @@
           ],
           "featured": true
         },
-        "WhatsApp Image 2025-05-06 at 09.28.05.jpeg": {
-          "caption": {
-            "en": "Boats in the shallows",
-            "it": "Barche sull'acqua bassa"
-          },
-          "location": "Komodo National Park",
-          "tags": [
-            "landscape"
-          ],
-          "coords": null,
-          "featured": false
-        },
-        "WhatsApp Image 2025-05-06 at 09.28.08 (1).jpeg": {
+        "1000204531.jpg": {
           "caption": {
             "en": "Timor deer on the shore",
             "it": "Cervo di Timor sulla riva"
@@ -178,34 +933,269 @@
           "coords": null,
           "featured": true
         },
-        "WhatsApp Image 2025-05-06 at 09.28.06.jpeg": {
+        "IMG_8175.jpeg": {
           "caption": {
-            "en": "Pink Beach",
-            "it": "Pink Beach"
+            "en": "Indonesian flag",
+            "it": "Bandiera indonesiana"
           },
-          "location": "Komodo National Park",
+          "location": "North Sulawesi",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "IMG_8222.jpeg": {
+          "caption": {
+            "en": "Boats at sunset",
+            "it": "Barche al tramonto"
+          },
+          "location": "North Sulawesi",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "IMG_8225.jpeg": {
+          "caption": {
+            "en": "Pier at dusk",
+            "it": "Pontile al crepuscolo"
+          },
+          "location": "North Sulawesi",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000283129.jpeg": {
+          "caption": {
+            "en": "On the boat",
+            "it": "Sulla barca"
+          },
+          "location": "North Sulawesi",
+          "tags": [
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "IMG_8246.jpeg": {
+          "caption": {
+            "en": "Water",
+            "it": "Acqua"
+          },
+          "location": "North Sulawesi",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "20260821_165435.jpeg": {
+          "caption": {
+            "en": "Black sand beach",
+            "it": "Spiaggia di sabbia nera"
+          },
+          "location": "North Sulawesi",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "IMG_8417.jpeg": {
+          "caption": {
+            "en": "Open sea",
+            "it": "Mare aperto"
+          },
+          "location": "North Sulawesi",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "IMG_8706.jpeg": {
+          "caption": {
+            "en": "Village street",
+            "it": "Strada di villaggio"
+          },
+          "location": "North Sulawesi",
+          "tags": [
+            "street"
+          ],
+          "coords": null,
+          "featured": false
+        }
+      }
+    },
+    {
+      "folder": "Vietnam",
+      "slug": "vietnam",
+      "title": {
+        "en": "Vietnam",
+        "it": "Vietnam"
+      },
+      "year": "2024",
+      "coords": [
+        21.5,
+        105.6
+      ],
+      "intro": {
+        "en": "North Vietnam by motorbike: the Ha Giang loop between clouds and mountains, the chaos of Hanoi and the calm waters of Ninh Binh.",
+        "it": "Il nord del Vietnam in moto: il loop di Ha Giang tra nuvole e montagne, il caos di Hanoi e le acque calme di Ninh Binh."
+      },
+      "cover": "1000166458.jpg",
+      "photos": {
+        "1000166188.jpg": {
+          "caption": {
+            "en": "On the road",
+            "it": "In strada"
+          },
+          "location": "Ha Giang",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000166190.jpg": {
+          "caption": {
+            "en": "Switchbacks",
+            "it": "Tornanti"
+          },
+          "location": "Ha Giang",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000166458.jpg": {
+          "caption": {
+            "en": "Mountains in the clouds",
+            "it": "Montagne tra le nuvole"
+          },
+          "location": "Ma Pi Leng Pass",
           "tags": [
             "landscape"
           ],
           "coords": [
-            -8.598,
-            119.516
+            23.2333,
+            105.4122
           ],
           "featured": false
         },
-        "WhatsApp Image 2025-05-06 at 09.28.03 (3).jpeg": {
+        "1000166460.jpg": {
           "caption": {
-            "en": "Borobudur",
-            "it": "Borobudur"
+            "en": "Nho Que river",
+            "it": "Il fiume Nho Que"
           },
-          "location": "Central Java",
+          "location": "Ma Pi Leng Pass",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000167819.jpg": {
+          "caption": {
+            "en": "Train Street",
+            "it": "Train Street"
+          },
+          "location": "Hanoi",
+          "tags": [
+            "street",
+            "people"
+          ],
+          "coords": [
+            21.0285,
+            105.8434
+          ],
+          "featured": true
+        },
+        "1000168996.jpg": {
+          "caption": {
+            "en": "Rowing among the karsts",
+            "it": "Remando tra i carsici"
+          },
+          "location": "Tam Coc, Ninh Binh",
+          "tags": [
+            "landscape",
+            "people"
+          ],
+          "coords": [
+            20.2156,
+            105.9369
+          ],
+          "featured": false
+        }
+      }
+    },
+    {
+      "folder": "UAE",
+      "slug": "uae",
+      "title": {
+        "en": "United Arab Emirates",
+        "it": "Emirati Arabi"
+      },
+      "year": "2025",
+      "coords": [
+        24.9,
+        55
+      ],
+      "intro": {
+        "en": "White marble in Abu Dhabi and the tallest tower in the world in Dubai.",
+        "it": "Marmo bianco ad Abu Dhabi e la torre più alta del mondo a Dubai."
+      },
+      "cover": "1000190842.jpg",
+      "photos": {
+        "1000190842.jpg": {
+          "caption": {
+            "en": "Sheikh Zayed Grand Mosque",
+            "it": "Grande Moschea dello Sceicco Zayed"
+          },
+          "location": "Abu Dhabi",
           "tags": [
             "architecture"
           ],
           "coords": [
-            -7.6079,
-            110.2038
+            24.4128,
+            54.475
           ],
+          "featured": true
+        },
+        "1000191033.jpg": {
+          "caption": {
+            "en": "Burj Khalifa",
+            "it": "Burj Khalifa"
+          },
+          "location": "Dubai",
+          "tags": [
+            "architecture"
+          ],
+          "coords": [
+            25.1972,
+            55.2744
+          ],
+          "featured": false
+        },
+        "1000191037 (1).jpg": {
+          "caption": {
+            "en": "Framing Dubai",
+            "it": "Incorniciare Dubai"
+          },
+          "location": "Dubai",
+          "tags": [
+            "architecture",
+            "people"
+          ],
+          "coords": null,
           "featured": false
         }
       }
@@ -264,6 +1254,18 @@
           ],
           "coords": null,
           "featured": false
+        },
+        "IMG_8850.jpeg": {
+          "hidden": true,
+          "note": "same photo as 1000286205.jpg.jpeg"
+        },
+        "IMG_8941.jpeg": {
+          "hidden": true,
+          "note": "same photo as 1000286198.jpg.jpeg"
+        },
+        "IMG_8988.jpeg": {
+          "hidden": true,
+          "note": "same photo as 1000286197.jpg.jpeg"
         }
       }
     },
@@ -295,7 +1297,7 @@
             "cycling"
           ],
           "coords": null,
-          "featured": true,
+          "featured": false,
           "trim": true
         },
         "1000290419.jpg.jpeg": {
@@ -353,6 +1355,96 @@
           "coords": null,
           "featured": false,
           "trim": true
+        }
+      }
+    },
+    {
+      "folder": "Varie",
+      "slug": "varie",
+      "title": {
+        "en": "Moments",
+        "it": "Varie"
+      },
+      "year": "",
+      "coords": null,
+      "intro": {
+        "en": "Not from a trip: things that caught my eye closer to home.",
+        "it": "Non da un viaggio: cose che mi hanno colpito più vicino a casa."
+      },
+      "cover": "1000223240.jpg",
+      "photos": {
+        "1000223240.jpg": {
+          "caption": {
+            "en": "By the lake",
+            "it": "Sul lago"
+          },
+          "location": "Italy",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000162960.jpg": {
+          "caption": {
+            "en": "Catamaran",
+            "it": "Catamarano"
+          },
+          "location": "",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000162864.jpg": {
+          "caption": {
+            "en": "Blue",
+            "it": "Blu"
+          },
+          "location": "",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000164884.jpg": {
+          "caption": {
+            "en": "Afternoon nap",
+            "it": "Pisolino"
+          },
+          "location": "",
+          "tags": [
+            "everyday"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "1000267261.jpg": {
+          "caption": {
+            "en": "Waiting by the window",
+            "it": "In attesa alla finestra"
+          },
+          "location": "",
+          "tags": [
+            "everyday"
+          ],
+          "coords": null,
+          "featured": false
+        },
+        "LRM_EXPORT_20190609_154739-02-01.jpeg": {
+          "caption": {
+            "en": "Live",
+            "it": "Dal vivo"
+          },
+          "location": "",
+          "tags": [
+            "night",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
         }
       }
     }
