@@ -213,7 +213,15 @@ for (const l of ['en', 'it']) {
 }
 const hero = ref(site.hero);
 const siteOut = { ...site, hero: photos.some((x) => x.id === hero) ? hero : null,
-  about: { ...site.about, photo: await profilePhoto(site.about?.image) } };
+  about: { ...site.about } };
+// "image" can be one picture or a list: ["Profile/a.jpg", "Profile/b.jpg"]
+{
+  const list = [].concat(site.about?.image || []);
+  const ph = [];
+  for (const v of list) { const r = await profilePhoto(v); if (r) ph.push(r); }
+  siteOut.about.photos = ph;
+  siteOut.about.photo = ph[0] || null;
+}
 // the email is written encoded, so robots scanning the site for addresses don't find it as plain text
 if (site.contact?.email) {
   siteOut.contact = { ...site.contact, emailEnc: Buffer.from(site.contact.email, 'utf8').toString('base64') };

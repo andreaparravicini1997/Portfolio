@@ -130,7 +130,8 @@ main:not(.page-home):not(.page-place) { padding-top: 7rem; }
 
 /* ------------------------------------------------------------ about */
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-.about-img { background: var(--c); position: sticky; top: 6.5rem; }
+.about-imgs { display: grid; gap: 1.4rem; }
+.about-img { background: var(--c); }
 .about-img img { width: 100%; max-height: 82vh; object-fit: cover; }
 .about-text h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); margin-bottom: 1.6rem; }
 .about-text p { font-size: 1.07rem; max-width: 60ch; }
@@ -199,7 +200,6 @@ main:not(.page-home):not(.page-place) { padding-top: 7rem; }
   .menu-open { background: var(--header-bg); color: var(--fg); }
   .controls { margin-left: auto; gap: .7rem; }
   .about, .contact { grid-template-columns: 1fr; }
-  .about-img { position: static; }
   .lb-img { top: 3.5rem; bottom: .5rem; left: .5rem; right: .5rem; width: calc(100% - 1rem); height: calc(100% - 4rem); }
   .lb-cap { padding: .6rem 1rem 1.2rem; flex-direction: column; align-items: flex-start; gap: .5rem; }
   .lb-right { text-align: left; }

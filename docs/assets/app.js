@@ -17,7 +17,7 @@
       photos: 'photos', photo: 'photo',
       'places.lead': 'Each place is a small story: a trip, a city, a day worth remembering.',
       'place.prev': 'Previous', 'place.next': 'Next', 'place.all': 'All places', 'place.notFound': 'Place not found.',
-      'explore.lead': 'Every photo, filtered by subject.', 'explore.all': 'All',
+      'explore.lead': 'Every photo, all in one place.', 'explore.all': 'All',
       'tag.landscape': 'Landscape', 'tag.street': 'Street', 'tag.architecture': 'Architecture', 'tag.wildlife': 'Wildlife',
       'tag.motorsport': 'Motorsport', 'tag.bw': 'Black & white', 'tag.people': 'People', 'tag.cycling': 'Cycling', 'tag.night': 'Night', 'tag.everyday': 'Everyday',
       'map.lead': 'Where the photos were taken.', 'map.open': 'Open gallery',
@@ -38,7 +38,7 @@
       photos: 'foto', photo: 'foto',
       'places.lead': 'Ogni luogo è una piccola storia: un viaggio, una città, una giornata da ricordare.',
       'place.prev': 'Precedente', 'place.next': 'Successivo', 'place.all': 'Tutti i luoghi', 'place.notFound': 'Luogo non trovato.',
-      'explore.lead': 'Tutte le foto, filtrate per soggetto.', 'explore.all': 'Tutte',
+      'explore.lead': 'Tutte le foto, in un unico posto.', 'explore.all': 'Tutte',
       'tag.landscape': 'Paesaggio', 'tag.street': 'Street', 'tag.architecture': 'Architettura', 'tag.wildlife': 'Fauna',
       'tag.motorsport': 'Motorsport', 'tag.bw': 'Bianco e nero', 'tag.people': 'Persone', 'tag.cycling': 'Ciclismo', 'tag.night': 'Notte', 'tag.everyday': 'Quotidiano',
       'map.lead': 'Dove sono state scattate le foto.', 'map.open': 'Apri la galleria',
@@ -198,9 +198,11 @@
       const chips = [['', t('explore.all'), data.photos.length],
         ...Object.entries(tags).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, tagName(k), n])];
       const shown = cur ? data.photos.filter((p) => p.tags.includes(cur)) : data.photos;
+      // filters by subject are optional: "exploreFilters": true in site.json turns them on
+      const showChips = data.site.exploreFilters === true;
       return `<section class="wrap">${pageHead(t('nav.explore'), t('explore.lead'))}
-        <div class="chips">${chips.map(([k, label, n]) => `<button class="chip ${k === cur ? 'on' : ''}" data-tag="${esc(k)}">${esc(label)}<small>${n}</small></button>`).join('')}</div>
-        <div id="exploreGrid">${grid(shown, 'explore')}</div></section>`;
+        ${showChips ? '' : '<!--'}<div class="chips">${chips.map(([k, label, n]) => `<button class="chip ${k === cur ? 'on' : ''}" data-tag="${esc(k)}">${esc(label)}<small>${n}</small></button>`).join('')}</div>${showChips ? '' : '-->'}
+        <div id="exploreGrid">${grid(showChips ? shown : data.photos, 'explore')}</div></section>`;
     },
 
     map() {
@@ -210,11 +212,11 @@
 
     about() {
       document.title = `${t('nav.about')} — ${data.site.name}`;
-      const img = data.site.about?.photo;
+      const imgs = data.site.about?.photos || (data.site.about?.photo ? [data.site.about.photo] : []);
       const paras = tr(data.site.about?.text) || [];
       const g = data.gear;
       return `<section class="wrap about">
-        ${img ? `<div class="about-img" style="--c:${img.color}"><img src="${img.src}" alt="" draggable="false"></div>` : ''}
+        ${imgs.length ? `<div class="about-imgs">${imgs.map((img) => `<div class="about-img" style="--c:${img.color}"><img src="${img.src}" alt="" draggable="false"></div>`).join('')}</div>` : ''}
         <div class="about-text">
           <h1>${t('nav.about')}</h1>
           ${paras.map((x) => `<p>${esc(x)}</p>`).join('')}
