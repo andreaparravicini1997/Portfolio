@@ -239,8 +239,9 @@
       const g = data.gear;
       return {
         banner: banner([pick(3)], t('nav.about'), null, null, 'small'),
-        body: `<div class="about">
-          ${imgs.length ? `<div class="about-imgs n${Math.min(imgs.length, 2)}">${imgs.slice(0, 2).map((img, k) => `<div class="about-img ${k ? 'second' : 'first'}" style="--c:${img.color}"><img src="${img.src}" alt="" draggable="false"></div>`).join('')}</div>` : ''}
+        // first photo on the left, the text in the middle, the second photo on the right
+        body: `<div class="about ${imgs.length > 1 ? 'three' : ''}">
+          ${imgs[0] ? `<div class="about-img first" style="--c:${imgs[0].color}"><img src="${imgs[0].src}" alt="" draggable="false"></div>` : ''}
           <div class="about-text">
             ${paras.map((x) => `<p>${esc(x)}</p>`).join('')}
             ${sec(t('about.gear'))}
@@ -249,7 +250,9 @@
               ${g.lenses.length ? `<dt>${t('about.lenses')}</dt><dd>${g.lenses.map(esc).join('<br>')}</dd>` : ''}
             </dl>
             <a class="btn" href="contact.html">${t('about.cta')}</a>
-          </div></div>`,
+          </div>
+          ${imgs[1] ? `<div class="about-img second" style="--c:${imgs[1].color}"><img src="${imgs[1].src}" alt="" draggable="false"></div>` : ''}
+          </div>`,
       };
     },
 
