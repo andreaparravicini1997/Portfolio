@@ -11,8 +11,8 @@
   // ---------------------------------------------------------------- texts
   const I18N = {
     en: {
-      'nav.places': 'Places', 'nav.explore': 'Explore', 'nav.map': 'Map', 'nav.about': 'About', 'nav.contact': 'Contact',
-      'home.places': 'Places', 'home.selected': 'Selected work', 'home.exploreAll': 'Explore all photos', 'home.scroll': 'Scroll',
+      'nav.home': 'Home', 'nav.places': 'Places', 'nav.explore': 'Explore', 'nav.map': 'Map', 'nav.about': 'About', 'nav.contact': 'Contact',
+      'home.places': 'Places', 'home.selected': 'Selected work', 'home.exploreAll': 'Explore all photos', 'home.scroll': 'Scroll', 'home.photography': 'Photography', 'home.readMore': 'Read more', 'home.view': 'view',
       'home.empty': 'No photos yet. Put your photos in the Photos folder (one subfolder per place), run "npm run build" and refresh this page.',
       photos: 'photos', photo: 'photo',
       'places.lead': 'Each place is a small story: a trip, a city, a day worth remembering.',
@@ -29,11 +29,11 @@
       'contact.prints': 'Prints available on request: fine-art paper, sizes and prices on request.',
       'contact.notConfigured': "The form isn't active yet. Please reach me on Instagram.", 'contact.elsewhere': 'Elsewhere',
       'footer.rights': 'All rights reserved. Photos may not be used without permission.',
-      'ui.theme': 'Switch light / dark', 'ui.menu': 'Menu', 'ui.close': 'Close', 'ui.prev': 'Previous photo', 'ui.next': 'Next photo',
+      'ui.theme': 'Switch light / dark', 'ui.light': 'Light', 'ui.dark': 'Dark', 'ui.search': 'Search places', 'ui.noResults': 'No results', 'ui.menu': 'Menu', 'ui.close': 'Close', 'ui.prev': 'Previous photo', 'ui.next': 'Next photo',
     },
     it: {
-      'nav.places': 'Luoghi', 'nav.explore': 'Esplora', 'nav.map': 'Mappa', 'nav.about': 'Chi sono', 'nav.contact': 'Contatti',
-      'home.places': 'Luoghi', 'home.selected': 'Selezione', 'home.exploreAll': 'Esplora tutte le foto', 'home.scroll': 'Scorri',
+      'nav.home': 'Home', 'nav.places': 'Luoghi', 'nav.explore': 'Esplora', 'nav.map': 'Mappa', 'nav.about': 'Chi sono', 'nav.contact': 'Contatti',
+      'home.places': 'Luoghi', 'home.selected': 'Selezione', 'home.exploreAll': 'Esplora tutte le foto', 'home.scroll': 'Scorri', 'home.photography': 'Fotografia', 'home.readMore': 'Continua a leggere', 'home.view': 'vedi',
       'home.empty': 'Ancora nessuna foto. Metti le tue foto nella cartella Photos (una sottocartella per luogo), esegui "npm run build" e ricarica questa pagina.',
       photos: 'foto', photo: 'foto',
       'places.lead': 'Ogni luogo è una piccola storia: un viaggio, una città, una giornata da ricordare.',
@@ -50,7 +50,7 @@
       'contact.prints': 'Stampe disponibili su richiesta: carta fine-art, formati e prezzi su richiesta.',
       'contact.notConfigured': 'Il modulo non è ancora attivo. Scrivimi su Instagram.', 'contact.elsewhere': 'Altrove',
       'footer.rights': 'Tutti i diritti riservati. Le foto non possono essere usate senza permesso.',
-      'ui.theme': 'Tema chiaro / scuro', 'ui.menu': 'Menu', 'ui.close': 'Chiudi', 'ui.prev': 'Foto precedente', 'ui.next': 'Foto successiva',
+      'ui.theme': 'Tema chiaro / scuro', 'ui.light': 'Chiaro', 'ui.dark': 'Scuro', 'ui.search': 'Cerca luoghi', 'ui.noResults': 'Nessun risultato', 'ui.menu': 'Menu', 'ui.close': 'Chiudi', 'ui.prev': 'Foto precedente', 'ui.next': 'Foto successiva',
     },
   };
 
@@ -77,36 +77,50 @@
   };
 
   // ---------------------------------------------------------------- shared pieces
-  const NAV = [['places.html', 'places'], ['explore.html', 'explore'], ['map.html', 'map'], ['about.html', 'about'], ['contact.html', 'contact']];
-  const overHero = page === 'home' || page === 'place';
+  const NAV = [['index.html', 'home'], ['places.html', 'places'], ['explore.html', 'explore'], ['map.html', 'map'], ['about.html', 'about'], ['contact.html', 'contact']];
+  const initials = (n) => String(n || '').split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  const wideOnes = (list) => list.filter((p) => p.w / p.h > 1.2);
+  const featuredList = () => { const f = data.photos.filter((p) => p.featured); return f.length ? f : data.photos; };
+  const pick = (n) => { const w = wideOnes(featuredList()); return w.length ? w[n % w.length] : data.photos[0]; };
 
-  function header() {
+  function sidebar() {
     const active = page === 'place' ? 'places' : page;
-    return `<header class="site-header ${overHero ? 'over' : 'solid'}" id="hdr">
-      <a class="brand" href="index.html">${esc(data.site.name)}</a>
-      <nav class="nav" id="nav">${NAV.map(([h, k]) => `<a href="${h}" class="${active === k ? 'active' : ''}">${t('nav.' + k)}</a>`).join('')}</nav>
-      <div class="controls">
-        <button class="icon-btn" id="themeBtn" title="${t('ui.theme')}" aria-label="${t('ui.theme')}">${theme === 'dark' ? I.sun : I.moon}</button>
-        <div class="lang" role="group" aria-label="Language">
-          <button data-lang="en" class="${lang === 'en' ? 'on' : ''}">EN</button><span>/</span><button data-lang="it" class="${lang === 'it' ? 'on' : ''}">IT</button>
-        </div>
-        <button class="icon-btn burger" id="burger" aria-label="${t('ui.menu')}">${I.menu}</button>
+    const c = data.site.contact || {};
+    return `<aside class="side" id="side">
+      <div class="search"><span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="${t('ui.search')}" aria-label="${t('ui.search')}" autocomplete="off">
+        <div class="search-res" id="searchRes"></div></div>
+      <nav class="nav">${NAV.map(([h, k]) => `<a href="${h}" class="${active === k ? 'on' : ''}">${t('nav.' + k)}</a>`).join('')}</nav>
+      <div class="tools">
+        <div class="lang" role="group" aria-label="Language"><button data-lang="en" class="${lang === 'en' ? 'on' : ''}">EN</button><span>·</span><button data-lang="it" class="${lang === 'it' ? 'on' : ''}">IT</button></div>
+        <button id="themeBtn" class="theme-btn" aria-label="${t('ui.theme')}">${theme === 'dark' ? I.sun : I.moon}<span>${theme === 'dark' ? t('ui.light') : t('ui.dark')}</span></button>
       </div>
-    </header>`;
+      <div class="side-foot">
+        <a class="mono" href="index.html" title="${esc(data.site.name)}">${esc(initials(data.site.name))}</a>
+        <div class="social">
+          ${c.instagram ? `<a href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}
+          ${contactEmail() ? `<a href="mailto:${esc(contactEmail())}">Email</a>` : ''}
+        </div>
+      </div>
+    </aside>`;
   }
 
   function footer() {
-    const c = data.site.contact || {};
-    return `<footer class="site-footer">
-      <div>© ${new Date().getFullYear()} ${esc(data.site.name)}. ${t('footer.rights')}</div>
-      <div class="footer-links">
-        ${c.instagram ? `<a href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">${I.ig}<span>@${esc(c.instagram)}</span></a>` : ''}
-        ${contactEmail() ? `<a href="mailto:${esc(contactEmail())}">${I.mail}<span>${esc(contactEmail())}</span></a>` : ''}
-      </div>
-    </footer>`;
+    return `<footer class="site-footer"><span>© ${new Date().getFullYear()} ${esc(data.site.name)}</span><span>${t('footer.rights')}</span></footer>`;
   }
 
   const count = (n) => `${n} ${n === 1 ? t('photo') : t('photos')}`;
+
+  // wide photo banner at the top of every page (several photos = slideshow)
+  function banner(photos, title, sub, text, cls = '') {
+    const list = photos.filter(Boolean);
+    return `<section class="banner ${cls}" id="banner">
+      ${list.map((p, i) => `<div class="bs ${i === 0 ? 'on' : ''}" style="--c:${p.color}"><img src="${p.src}" alt="" draggable="false" ${i === 0 ? 'fetchpriority="high"' : ''}></div>`).join('')}
+      <div class="banner-text">${title ? `<h1>${esc(title)}</h1>` : ''}${sub ? `<h2>${esc(sub)}</h2>` : ''}${text ? `<p>${esc(text)}</p>` : ''}</div>
+      ${list.length > 1 ? `<button class="b-arr l" data-b="-1" aria-label="${t('ui.prev')}">‹</button><button class="b-arr r" data-b="1" aria-label="${t('ui.next')}">›</button>
+      <div class="b-dots">${list.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+    </section>`;
+  }
 
   function grid(photos, key) {
     lists[key] = photos;
@@ -117,77 +131,71 @@
       </a>`).join('')}</div>`;
   }
 
-  function placeCard(p) {
+  function placeTile(p) {
     const c = byId[p.cover];
-    return `<a class="card" href="place.html?p=${p.slug}">
-      <div class="card-img" style="--c:${c.color}"><img src="${c.thumb}" alt="${esc(tr(p.title))}" loading="lazy" draggable="false"></div>
-      <div class="card-body"><h3>${esc(tr(p.title))}</h3><span>${[p.year, count(p.photos.length)].filter(Boolean).join(' · ')}</span></div>
+    return `<a class="tile" href="place.html?p=${p.slug}" style="--c:${c.color}">
+      <img src="${c.thumb}" alt="" loading="lazy" draggable="false">
+      <span class="lab">${p.year ? `<small>${esc(p.year)}</small>` : ''}<b>${esc(tr(p.title))}</b><em>${count(p.photos.length)} — ${t('home.view')}</em></span>
     </a>`;
   }
-
-  const pageHead = (title, lead) => `<div class="page-head"><h1>${esc(title)}</h1>${lead ? `<p>${esc(lead)}</p>` : ''}</div>`;
+  const tiles = () => `<div class="tiles">${data.places.map(placeTile).join('')}</div>`;
+  const sec = (label) => `<div class="sec">${esc(label)}</div>`;
+  const lead = (text) => (text ? `<p class="lead">${esc(text)}</p>` : '');
 
   // ---------------------------------------------------------------- pages
+  // each page returns { banner, body }
   const PAGES = {
     home() {
       const hero = byId[data.site.hero] || data.photos[0];
-      const featured = data.photos.filter((p) => p.featured);
       if (!hero) {
-        return `<section class="wrap empty-state">
-          <p class="eyebrow">${esc(tr(data.site.tagline))}</p><h1>${esc(data.site.name)}</h1>
-          <p class="statement">${esc(tr(data.site.statement))}</p>
-          <p class="muted">${t('home.empty')}</p></section>`;
+        return { body: `<section class="empty-state">
+          <h1>${esc(data.site.name)}</h1><p class="lead">${esc(tr(data.site.statement))}</p>
+          <p class="muted">${t('home.empty')}</p></section>` };
       }
-      return `<section class="hero">
-          <img class="hero-img" src="${hero.src}" alt="${esc(tr(hero.caption))}" draggable="false" fetchpriority="high">
-          <div class="hero-shade"></div>
-          <div class="hero-text">
-            <p class="eyebrow">${esc(tr(data.site.tagline))}</p>
-            <h1>${esc(data.site.name)}</h1>
-            <p class="statement">${esc(tr(data.site.statement))}</p>
+      const pool = featuredList();
+      const slides = [hero, ...wideOnes(pool).filter((p) => p !== hero)].slice(0, 5);
+      const wide = wideOnes(pool);
+      lists.wide = wide;
+      const paras = tr(data.site.about?.text) || [];
+      return {
+        banner: banner(slides, data.site.name, t('home.photography'), tr(data.site.statement), 'big'),
+        body: `${sec(t('home.places'))}${tiles()}
+          ${paras.length ? `<div class="text">${paras.slice(0, 3).map((x) => `<p>${esc(x)}</p>`).join('')}
+            <p><a class="more" href="about.html">${t('home.readMore')}</a></p></div>` : ''}
+          ${wide.length ? `${sec(t('home.selected'))}
+          <div class="wide" id="wide">
+            ${wide.map((p, i) => `<a href="#" class="w" data-list="wide" data-i="${i}" style="--c:${p.color}"><img src="${p.src}" alt="${esc(tr(p.caption))}" loading="${i < 2 ? 'eager' : 'lazy'}" draggable="false"></a>`).join('')}
+            <button class="w-arr l" data-w="-1" aria-label="${t('ui.prev')}">‹</button><button class="w-arr r" data-w="1" aria-label="${t('ui.next')}">›</button>
+            <div class="w-cap" id="wcap"></div>
           </div>
-          <a class="hero-cue" href="#places">${t('home.scroll')}<span></span></a>
-        </section>
-        <section class="wrap section" id="places">
-          <div class="section-head"><h2>${t('home.places')}</h2><a href="places.html" class="link">${t('place.all')} →</a></div>
-          <div class="cards">${data.places.map(placeCard).join('')}</div>
-        </section>
-        <section class="wrap section">
-          <div class="section-head"><h2>${t('home.selected')}</h2></div>
-          ${grid(featured.length ? featured : data.photos, 'featured')}
-          <div class="center"><a class="btn" href="explore.html">${t('home.exploreAll')}</a></div>
-        </section>`;
+          <div class="thumbs" id="thumbs">${wide.map((p, i) => `<img src="${p.thumb}" alt="" data-t="${i}" loading="lazy" draggable="false">`).join('')}</div>` : ''}
+          <div class="center"><a class="btn" href="explore.html">${t('home.exploreAll')}</a></div>`,
+      };
     },
 
     places() {
       document.title = `${t('nav.places')} — ${data.site.name}`;
-      return `<section class="wrap">${pageHead(t('nav.places'), t('places.lead'))}
-        <div class="cards cards-lg">${data.places.map(placeCard).join('')}</div></section>`;
+      return { banner: banner([pick(0)], t('nav.places'), null, t('places.lead'), 'small'), body: tiles() };
     },
 
     place() {
       const slug = new URLSearchParams(location.search).get('p');
       const i = data.places.findIndex((p) => p.slug === slug);
-      if (i < 0) return `<section class="wrap">${pageHead(t('place.notFound'))}<a class="btn" href="places.html">${t('place.all')}</a></section>`;
+      if (i < 0) return { body: `<p class="lead">${t('place.notFound')}</p><a class="btn" href="places.html">${t('place.all')}</a>` };
       const p = data.places[i];
       const prev = data.places[(i - 1 + data.places.length) % data.places.length];
       const next = data.places[(i + 1) % data.places.length];
-      const c = byId[p.cover];
       document.title = `${tr(p.title)} — ${data.site.name}`;
-      return `<section class="banner">
-          <img src="${c.src}" alt="${esc(tr(p.title))}" draggable="false">
-          <div class="hero-shade"></div>
-          <div class="banner-text"><p class="eyebrow">${[p.year, count(p.photos.length)].filter(Boolean).join(' · ')}</p><h1>${esc(tr(p.title))}</h1></div>
-        </section>
-        <section class="wrap">
-          ${tr(p.intro) ? `<p class="intro">${esc(tr(p.intro))}</p>` : ''}
+      return {
+        banner: banner([byId[p.cover]], tr(p.title), [p.year, count(p.photos.length)].filter(Boolean).join(' · '), null, 'place'),
+        body: `${tr(p.intro) ? `<p class="intro">${esc(tr(p.intro))}</p>` : ''}
           ${grid(p.photos.map((id) => byId[id]), 'place')}
           <nav class="pager">
-            <a href="place.html?p=${prev.slug}">← ${esc(tr(prev.title))}</a>
+            <a href="place.html?p=${prev.slug}">‹ ${esc(tr(prev.title))}</a>
             <a href="places.html" class="muted">${t('place.all')}</a>
-            <a href="place.html?p=${next.slug}">${esc(tr(next.title))} →</a>
-          </nav>
-        </section>`;
+            <a href="place.html?p=${next.slug}">${esc(tr(next.title))} ›</a>
+          </nav>`,
+      };
     },
 
     explore() {
@@ -197,17 +205,19 @@
       const cur = new URLSearchParams(location.search).get('tag') || '';
       const chips = [['', t('explore.all'), data.photos.length],
         ...Object.entries(tags).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, tagName(k), n])];
-      const shown = cur ? data.photos.filter((p) => p.tags.includes(cur)) : data.photos;
       // filters by subject are optional: "exploreFilters": true in site.json turns them on
       const showChips = data.site.exploreFilters === true;
-      return `<section class="wrap">${pageHead(t('nav.explore'), t('explore.lead'))}
-        ${showChips ? '' : '<!--'}<div class="chips">${chips.map(([k, label, n]) => `<button class="chip ${k === cur ? 'on' : ''}" data-tag="${esc(k)}">${esc(label)}<small>${n}</small></button>`).join('')}</div>${showChips ? '' : '-->'}
-        <div id="exploreGrid">${grid(showChips ? shown : data.photos, 'explore')}</div></section>`;
+      const shown = showChips && cur ? data.photos.filter((p) => p.tags.includes(cur)) : data.photos;
+      return {
+        banner: banner([pick(1)], t('nav.explore'), null, t('explore.lead'), 'small'),
+        body: `${showChips ? `<div class="chips">${chips.map(([k, label, n]) => `<button class="chip ${k === cur ? 'on' : ''}" data-tag="${esc(k)}">${esc(label)}<small>${n}</small></button>`).join('')}</div>` : ''}
+          ${grid(shown, 'explore')}`,
+      };
     },
 
     map() {
       document.title = `${t('nav.map')} — ${data.site.name}`;
-      return `<section class="wrap">${pageHead(t('nav.map'), t('map.lead'))}<div id="map" class="map"></div></section>`;
+      return { banner: banner([pick(2)], t('nav.map'), null, t('map.lead'), 'small'), body: '<div id="map" class="map"></div>' };
     },
 
     about() {
@@ -215,25 +225,28 @@
       const imgs = data.site.about?.photos || (data.site.about?.photo ? [data.site.about.photo] : []);
       const paras = tr(data.site.about?.text) || [];
       const g = data.gear;
-      return `<section class="wrap about">
-        ${imgs.length ? `<div class="about-imgs">${imgs.map((img) => `<div class="about-img" style="--c:${img.color}"><img src="${img.src}" alt="" draggable="false"></div>`).join('')}</div>` : ''}
-        <div class="about-text">
-          <h1>${t('nav.about')}</h1>
-          ${paras.map((x) => `<p>${esc(x)}</p>`).join('')}
-          <h2>${t('about.gear')}</h2>
-          <dl class="gear">
-            ${g.cameras.length ? `<dt>${t('about.cameras')}</dt><dd>${g.cameras.map(esc).join('<br>')}</dd>` : ''}
-            ${g.lenses.length ? `<dt>${t('about.lenses')}</dt><dd>${g.lenses.map(esc).join('<br>')}</dd>` : ''}
-          </dl>
-          <a class="btn" href="contact.html">${t('about.cta')}</a>
-        </div></section>`;
+      return {
+        banner: banner([pick(3)], t('nav.about'), null, null, 'small'),
+        body: `<div class="about">
+          ${imgs.length ? `<div class="about-imgs">${imgs.map((img) => `<div class="about-img" style="--c:${img.color}"><img src="${img.src}" alt="" draggable="false"></div>`).join('')}</div>` : ''}
+          <div class="about-text">
+            ${paras.map((x) => `<p>${esc(x)}</p>`).join('')}
+            ${sec(t('about.gear'))}
+            <dl class="gear">
+              ${g.cameras.length ? `<dt>${t('about.cameras')}</dt><dd>${g.cameras.map(esc).join('<br>')}</dd>` : ''}
+              ${g.lenses.length ? `<dt>${t('about.lenses')}</dt><dd>${g.lenses.map(esc).join('<br>')}</dd>` : ''}
+            </dl>
+            <a class="btn" href="contact.html">${t('about.cta')}</a>
+          </div></div>`,
+      };
     },
 
     contact() {
       document.title = `${t('nav.contact')} — ${data.site.name}`;
       const c = data.site.contact || {};
-      return `<section class="wrap contact">
-        <div>${pageHead(t('nav.contact'), t('contact.lead'))}
+      return {
+        banner: banner([pick(4)], t('nav.contact'), null, t('contact.lead'), 'small'),
+        body: `<div class="contact">
           <form id="contactForm" class="form" novalidate>
             <label>${t('contact.name')}<input name="name" required autocomplete="name"></label>
             <label>${t('contact.email')}<input name="email" type="email" required autocomplete="email"></label>
@@ -244,13 +257,13 @@
             <button class="btn" type="submit">${t('contact.send')}</button>
             <p class="form-msg" id="formMsg" role="status"></p>
           </form>
-        </div>
-        <aside class="contact-aside">
-          <p class="note">${t('contact.prints')}</p>
-          <h2>${t('contact.elsewhere')}</h2>
-          ${c.instagram ? `<a class="contact-link" href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">${I.ig}@${esc(c.instagram)}</a>` : ''}
-          ${contactEmail() ? `<a class="contact-link" href="mailto:${esc(contactEmail())}">${I.mail}${esc(contactEmail())}</a>` : ''}
-        </aside></section>`;
+          <aside class="contact-aside">
+            <p class="note">${t('contact.prints')}</p>
+            ${sec(t('contact.elsewhere'))}
+            ${c.instagram ? `<a class="contact-link" href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">${I.ig}@${esc(c.instagram)}</a>` : ''}
+            ${contactEmail() ? `<a class="contact-link" href="mailto:${esc(contactEmail())}">${I.mail}${esc(contactEmail())}</a>` : ''}
+          </aside></div>`,
+      };
     },
   };
 
@@ -437,15 +450,15 @@
     document.documentElement.lang = lang;
     document.documentElement.dataset.theme = theme;
     if (page === 'home') document.title = `${data.site.name} — ${lang === 'it' ? 'Fotografia' : 'Photography'}`;
-    const body = (PAGES[page] || PAGES.home)();
-    $('#app').innerHTML = header() + `<main class="page-${page}">${body}</main>` + footer();
+    const out = (PAGES[page] || PAGES.home)();
+    const r = typeof out === 'string' ? { body: out } : out;
+    $('#app').innerHTML = (r.banner || '') + `<div class="body">${sidebar()}<div class="col"><main class="page-${page}">${r.body}</main>${footer()}</div></div>`;
     bind();
   }
 
   function bind() {
     $('#themeBtn').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; store.set('theme', theme); render(); };
     $$('.lang button').forEach((b) => (b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); render(); }));
-    $('#burger').onclick = () => $('#hdr').classList.toggle('menu-open');
     $$('.chip').forEach((b) => (b.onclick = () => {
       const u = new URL(location.href);
       if (b.dataset.tag) u.searchParams.set('tag', b.dataset.tag); else u.searchParams.delete('tag');
@@ -454,13 +467,71 @@
     }));
     const form = $('#contactForm');
     if (form) form.addEventListener('submit', submitForm);
-    $$('.grid img, .card img').forEach((img) => {
+    $$('.grid img, .tile img').forEach((img) => {
       if (img.complete) img.classList.add('in');
       else img.addEventListener('load', () => img.classList.add('in'), { once: true });
     });
     if (page === 'map') initMap();
     layoutGrids();
-    onScroll();
+    initBanner();
+    initWide();
+    initSearch();
+  }
+
+  // banner slideshow
+  let bTimer, bIdx = 0;
+  function initBanner() {
+    clearTimeout(bTimer);
+    const s = $$('#banner .bs');
+    if (s.length < 2) return;
+    const d = $$('#banner .b-dots i');
+    const show = (k) => {
+      bIdx = (k + s.length) % s.length;
+      s.forEach((x, j) => x.classList.toggle('on', j === bIdx));
+      d.forEach((x, j) => x.classList.toggle('on', j === bIdx));
+      clearTimeout(bTimer);
+      bTimer = setTimeout(() => show(bIdx + 1), 7000);
+    };
+    $$('#banner [data-b]').forEach((b) => (b.onclick = () => show(bIdx + +b.dataset.b)));
+    show(0);
+  }
+
+  // wide "selected work" slider with thumbnails
+  let wIdx = 0;
+  function initWide() {
+    const box = $('#wide');
+    if (!box) return;
+    const ws = $$('.w', box), th = $$('#thumbs img'), strip = $('#thumbs');
+    const show = (k) => {
+      wIdx = (k + ws.length) % ws.length;
+      ws.forEach((x, j) => (x.style.transform = `translateX(${(j - wIdx) * 100}%)`));
+      th.forEach((x, j) => x.classList.toggle('on', j === wIdx));
+      const p = lists.wide[wIdx];
+      $('#wcap').textContent = [tr(p.caption), p.location].filter(Boolean).join(' — ');
+      const tEl = th[wIdx];
+      if (tEl) strip.scrollTo({ left: tEl.offsetLeft - strip.clientWidth / 2 + tEl.clientWidth / 2, behavior: 'smooth' });
+      const nx = ws[(wIdx + 1) % ws.length]; if (nx) $('img', nx).loading = 'eager';
+    };
+    $$('[data-w]', box).forEach((b) => (b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); show(wIdx + +b.dataset.w); }));
+    th.forEach((x, j) => (x.onclick = () => show(j)));
+    let x0 = null;
+    box.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    box.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(wIdx + (dx < 0 ? 1 : -1)); x0 = null; });
+    show(0);
+  }
+
+  // search box in the side menu: places by name or by photo location
+  function initSearch() {
+    const inp = $('#search'), res = $('#searchRes');
+    if (!inp) return;
+    inp.oninput = () => {
+      const q = inp.value.trim().toLowerCase();
+      if (!q) { res.innerHTML = ''; return; }
+      const hits = data.places.filter((p) => [tr(p.title), p.title && p.title.en, p.title && p.title.it,
+        ...p.photos.map((id) => (byId[id] && byId[id].location) || '')].join(' ').toLowerCase().includes(q)).slice(0, 8);
+      res.innerHTML = hits.length ? hits.map((p) => `<a href="place.html?p=${p.slug}">${esc(tr(p.title))}</a>`).join('') : `<span>${t('ui.noResults')}</span>`;
+    };
+    inp.onkeydown = (e) => { if (e.key === 'Enter') { const a = $('a', res); if (a) location.href = a.href; } if (e.key === 'Escape') { inp.value = ''; res.innerHTML = ''; } };
   }
 
   // Justified rows: every row fills the width, keeping each photo's proportions.
@@ -506,10 +577,6 @@
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layoutGrids, 120); });
 
-  function onScroll() {
-    const h = $('#hdr');
-    if (h && overHero) h.classList.toggle('solid', window.scrollY > window.innerHeight * 0.55);
-  }
 
   // open lightbox from any grid / map popup (event delegation)
   document.addEventListener('click', (e) => {
@@ -519,10 +586,9 @@
     openLB(lists[a.dataset.list], +a.dataset.i);
   });
   // light protection against casual downloading
-  const protectedSel = 'img, .g-item, .lb, .hero, .banner';
+  const protectedSel = 'img, .g-item, .lb, .banner, .tile, .wide, .thumbs';
   document.addEventListener('contextmenu', (e) => { if (e.target.closest(protectedSel)) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (e.target.closest(protectedSel)) e.preventDefault(); });
-  window.addEventListener('scroll', onScroll, { passive: true });
 
   if (!window.CONTENT) {
     $('#app').innerHTML = '<p style="padding:2rem">Content not found. Run <code>npm run build</code> first.</p>';
