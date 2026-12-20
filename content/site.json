@@ -28,6 +28,11 @@
   "extraGear": [
     "Samsung Galaxy S22"
   ],
+  "hideGear": [
+    "OM System OM-3",
+    "Samsung Galaxy S9+",
+    "OM 12-40mm F2.8 II"
+  ],
   "contact": {
     "email": "andrea.parravicini1997@gmail.com",
     "instagram": "a.parravicini",

@@ -172,6 +172,10 @@ const count = (key) => Object.entries(photos.reduce((acc, ph) => {
 }, {})).sort((a, b) => b[1] - a[1]).map(([name]) => name);
 const gear = { cameras: count('camera'), lenses: count('lens') };
 for (const extra of site.extraGear || []) if (!gear.cameras.includes(extra)) gear.cameras.push(extra);
+// "hideGear" in site.json: cameras / lenses not to list on the About page
+const hidden = new Set((site.hideGear || []).map((x) => x.toLowerCase()));
+gear.cameras = gear.cameras.filter((x) => !hidden.has(x.toLowerCase()));
+gear.lenses = gear.lenses.filter((x) => !hidden.has(x.toLowerCase()));
 
 // ---- 4. write output ----------------------------------------------------------
 // Profile picture for the About page:
