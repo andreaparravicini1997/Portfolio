@@ -87,9 +87,6 @@
     const active = page === 'place' ? 'places' : page;
     const c = data.site.contact || {};
     return `<aside class="side" id="side">
-      <div class="search"><span aria-hidden="true">⌕</span>
-        <input id="search" type="search" placeholder="${t('ui.search')}" aria-label="${t('ui.search')}" autocomplete="off">
-        <div class="search-res" id="searchRes"></div></div>
       <nav class="nav">${NAV.map(([h, k]) => `<a href="${h}" class="${active === k ? 'on' : ''}">${t('nav.' + k)}</a>`).join('')}</nav>
       <div class="tools">
         <div class="lang" role="group" aria-label="Language"><button data-lang="en" class="${lang === 'en' ? 'on' : ''}">EN</button><span>·</span><button data-lang="it" class="${lang === 'it' ? 'on' : ''}">IT</button></div>
@@ -129,6 +126,21 @@
         <img src="${p.thumb}" alt="${esc(tr(p.caption))}" loading="lazy" decoding="async" draggable="false">
         <span class="g-cap">${esc(tr(p.caption))}${p.location ? `<small>${esc(p.location)}</small>` : ''}</span>
       </a>`).join('')}</div>`;
+  }
+
+  // mosaic: photos of different sizes that fill every gap (used by Explore)
+  function mosaic(photos, key) {
+    lists[key] = photos;
+    let sinceBig = 9;
+    return `<div class="mosaic-wrap"><div class="mosaic">${photos.map((p, i) => {
+      const r = p.w / p.h;
+      let cls = r < 0.9 ? 'm-tall' : r > 1.95 ? 'm-pano' : 'm-wide';
+      sinceBig++;
+      if (p.featured && sinceBig >= 5 && cls !== 'm-pano') { cls += ' m-big'; sinceBig = 0; }
+      return `<a href="#" class="m-item ${cls}" data-list="${key}" data-i="${i}" style="--c:${p.color}">
+        <img src="${p.thumb}" alt="${esc(tr(p.caption))}" loading="lazy" decoding="async" draggable="false">
+        <span class="g-cap">${esc(tr(p.caption))}${p.location ? `<small>${esc(p.location)}</small>` : ''}</span></a>`;
+    }).join('')}</div></div>`;
   }
 
   function placeTile(p) {
@@ -211,7 +223,7 @@
       return {
         banner: banner([pick(1)], t('nav.explore'), null, t('explore.lead'), 'small'),
         body: `${showChips ? `<div class="chips">${chips.map(([k, label, n]) => `<button class="chip ${k === cur ? 'on' : ''}" data-tag="${esc(k)}">${esc(label)}<small>${n}</small></button>`).join('')}</div>` : ''}
-          ${grid(shown, 'explore')}`,
+          ${mosaic(shown, 'explore')}`,
       };
     },
 
@@ -228,7 +240,7 @@
       return {
         banner: banner([pick(3)], t('nav.about'), null, null, 'small'),
         body: `<div class="about">
-          ${imgs.length ? `<div class="about-imgs">${imgs.map((img) => `<div class="about-img" style="--c:${img.color}"><img src="${img.src}" alt="" draggable="false"></div>`).join('')}</div>` : ''}
+          ${imgs.length ? `<div class="about-imgs n${Math.min(imgs.length, 2)}">${imgs.slice(0, 2).map((img, k) => `<div class="about-img ${k ? 'second' : 'first'}" style="--c:${img.color}"><img src="${img.src}" alt="" draggable="false"></div>`).join('')}</div>` : ''}
           <div class="about-text">
             ${paras.map((x) => `<p>${esc(x)}</p>`).join('')}
             ${sec(t('about.gear'))}
@@ -467,15 +479,16 @@
     }));
     const form = $('#contactForm');
     if (form) form.addEventListener('submit', submitForm);
-    $$('.grid img, .tile img').forEach((img) => {
+    $$('.grid img, .tile img, .mosaic img').forEach((img) => {
       if (img.complete) img.classList.add('in');
       else img.addEventListener('load', () => img.classList.add('in'), { once: true });
     });
     if (page === 'map') initMap();
     layoutGrids();
+    fillMosaic();
+    watchGrids();
     initBanner();
     initWide();
-    initSearch();
   }
 
   // banner slideshow
@@ -520,19 +533,7 @@
     show(0);
   }
 
-  // search box in the side menu: places by name or by photo location
-  function initSearch() {
-    const inp = $('#search'), res = $('#searchRes');
-    if (!inp) return;
-    inp.oninput = () => {
-      const q = inp.value.trim().toLowerCase();
-      if (!q) { res.innerHTML = ''; return; }
-      const hits = data.places.filter((p) => [tr(p.title), p.title && p.title.en, p.title && p.title.it,
-        ...p.photos.map((id) => (byId[id] && byId[id].location) || '')].join(' ').toLowerCase().includes(q)).slice(0, 8);
-      res.innerHTML = hits.length ? hits.map((p) => `<a href="place.html?p=${p.slug}">${esc(tr(p.title))}</a>`).join('') : `<span>${t('ui.noResults')}</span>`;
-    };
-    inp.onkeydown = (e) => { if (e.key === 'Enter') { const a = $('a', res); if (a) location.href = a.href; } if (e.key === 'Escape') { inp.value = ''; res.innerHTML = ''; } };
-  }
+
 
   // Justified rows: every row fills the width, keeping each photo's proportions.
   function layoutGrids() {
@@ -571,11 +572,49 @@
         row.push(i); sum += r;
         if (heightFor(sum, row.length) <= target) flush(heightFor(sum, row.length));
       });
-      if (row.length) flush(Math.min(target, heightFor(sum, row.length)) === target ? target : heightFor(sum, row.length));
+      // last row: stretch it to the full width too, unless that would make it far too tall
+      if (row.length) { const h = heightFor(sum, row.length); flush(h <= target * 1.9 ? h : target); }
     });
   }
+  // Mosaic: the browser packs the photos tightly, but the very end can leave a gap.
+  // Find empty cells; if any, let the last photo grow to the full width to close it.
+  function fillMosaic() {
+    $$('.mosaic').forEach((m) => {
+      const items = $$('.m-item', m);
+      items.forEach((el) => { el.style.gridColumn = ''; el.style.gridRow = ''; });
+      for (let pass = 0; pass < 4; pass++) {
+        const cs = getComputedStyle(m);
+        const cols = cs.gridTemplateColumns.split(' ').length;
+        const rowH = parseFloat(cs.gridAutoRows), gap = parseFloat(cs.rowGap) || 0;
+        const colW = parseFloat(cs.gridTemplateColumns.split(' ')[0]);
+        if (!rowH || !colW) return;
+        const box = m.getBoundingClientRect();
+        const occ = new Set(); let maxRow = 0, last = null;
+        items.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const c0 = Math.round((r.left - box.left) / (colW + gap)), c1 = Math.round((r.right - box.left + gap) / (colW + gap));
+          const r0 = Math.round((r.top - box.top) / (rowH + gap)), r1 = Math.round((r.bottom - box.top + gap) / (rowH + gap));
+          for (let y = r0; y < r1; y++) for (let x = c0; x < c1; x++) occ.add(y * 100 + x);
+          if (r1 > maxRow || (r1 === maxRow && last && c0 < last.c0)) { maxRow = Math.max(maxRow, r1); last = { el, c0 }; }
+        });
+        let holes = 0;
+        for (let y = 0; y < maxRow; y++) for (let x = 0; x < cols; x++) if (!occ.has(y * 100 + x)) holes++;
+        if (!holes || !last) return;
+        last.el.style.gridColumn = `span ${cols}`;
+        last.el.style.gridRow = `span ${cols <= 2 ? 2 : Math.round(cols * 2 / 3)}`;
+      }
+    });
+  }
+
   let resizeTimer;
-  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layoutGrids, 120); });
+  const relayout = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layoutGrids(); fillMosaic(); }, 80); };
+  window.addEventListener('resize', relayout);
+  // the gallery width can change after the first layout (fonts, scrollbar, window size): redo the rows
+  const seenW = new WeakMap(); // react to width changes only (height changes come from our own layout)
+  const gridWatch = window.ResizeObserver ? new ResizeObserver((entries) => {
+    if (entries.some((e) => Math.round(e.contentRect.width) !== seenW.get(e.target) && seenW.set(e.target, Math.round(e.contentRect.width)))) relayout();
+  }) : null;
+  const watchGrids = () => { if (gridWatch) { gridWatch.disconnect(); $$('.grid, .mosaic').forEach((g) => gridWatch.observe(g)); } };
 
 
   // open lightbox from any grid / map popup (event delegation)
