@@ -241,6 +241,14 @@ if (site.contact?.email) {
 }
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 
+// browser-tab icon with your initials (from "name" in site.json)
+{
+  const initials = (site.name || '').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || '◎';
+  fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'assets', 'favicon.svg'),
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0f0f0e"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#ece8e1">${initials.replace(/[<&]/g, '')}</text></svg>`);
+}
+
 // image links get "?v=<fingerprint>": when you replace a photo with a new edit under the same
 // file name, visitors' browsers load the new picture instead of the old saved copy
 const imgVer = (rel) => `${rel}?v=${crypto.createHash('md5').update(fs.readFileSync(path.join(OUT, rel))).digest('hex').slice(0, 8)}`;
