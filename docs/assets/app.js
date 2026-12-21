@@ -125,7 +125,7 @@
     lists[key] = photos;
     return `<div class="grid">${photos.map((p, i) => `
       <a href="#" class="g-item" data-list="${key}" data-i="${i}" style="--r:${(p.w / p.h).toFixed(4)};--c:${p.color}">
-        <img src="${p.thumb}" alt="${esc(tr(p.caption))}" loading="lazy" decoding="async" draggable="false">
+        ${pimg(p, `alt="${esc(tr(p.caption))}" loading="lazy" decoding="async"`)}
         <span class="g-cap">${esc(tr(p.caption))}${p.location ? `<small>${esc(p.location)}</small>` : ''}</span>
       </a>`).join('')}</div>`;
   }
@@ -140,7 +140,7 @@
       sinceBig++;
       if ((p.featured || p.id === bigId) && sinceBig >= 5 && cls !== 'm-pano') { cls += ' m-big'; sinceBig = 0; }
       return `<a href="#" class="m-item ${cls}" data-list="${key}" data-i="${i}" style="--c:${p.color}">
-        <img src="${p.thumb}" alt="${esc(tr(p.caption))}" loading="lazy" decoding="async" draggable="false">
+        ${pimg(p, `alt="${esc(tr(p.caption))}" loading="lazy" decoding="async"`)}
         <span class="g-cap">${esc(tr(p.caption))}${p.location ? `<small>${esc(p.location)}</small>` : ''}</span></a>`;
     }).join('')}</div></div>`;
   }
@@ -148,9 +148,15 @@
   function placeTile(p) {
     const c = byId[p.cover];
     return `<a class="tile" href="place.html?p=${p.slug}" style="--c:${c.color}">
-      <img src="${c.thumb}" alt="" loading="lazy" draggable="false">
+      ${pimg(c, 'alt="" loading="lazy"')}
       <span class="lab">${p.year ? `<small>${esc(p.year)}</small>` : ''}<b>${esc(tr(p.title))}</b><em>${count(p.photos.length)} — ${t('home.view')}</em></span>
     </a>`;
+  }
+  // a preview image: the 900px copy, plus the 2000px one the browser takes when the tile is big
+  // or the screen is sharp (fitSizes() tells it how wide the tile really is)
+  function pimg(p, attrs) {
+    const tw = p.w >= p.h ? Math.min(900, p.w) : Math.round(p.w * Math.min(900, p.h) / p.h);
+    return `<img src="${p.thumb}" srcset="${p.thumb} ${tw}w, ${p.src} ${p.w}w" sizes="(max-width: 600px) 50vw, 25vw" data-ar="${(p.w / p.h).toFixed(4)}" ${attrs} draggable="false">`;
   }
   const tiles = () => `<div class="tiles">${data.places.map(placeTile).join('')}</div>`;
   const sec = (label) => `<div class="sec">${esc(label)}</div>`;
@@ -495,6 +501,7 @@
     layoutGrids();
     fillMosaic();
     fillTiles();
+    fitSizes();
     watchGrids();
     initBanner();
     initWide();
@@ -666,8 +673,19 @@
     });
   }
 
+  // tell the browser how wide each preview is really shown (a cropped photo needs more width
+  // than its box), so it picks the sharp 2000px copy when the 900px one would look soft
+  function fitSizes() {
+    $$('img[data-ar]').forEach((im) => {
+      const box = im.parentElement.getBoundingClientRect();
+      if (!box.width) return;
+      const need = Math.max(box.width, box.height * +im.dataset.ar);
+      im.sizes = `${Math.ceil(need)}px`;
+    });
+  }
+
   let resizeTimer;
-  const relayout = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layoutGrids(); fillMosaic(); fillTiles(); }, 80); };
+  const relayout = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layoutGrids(); fillMosaic(); fillTiles(); fitSizes(); }, 80); };
   window.addEventListener('resize', relayout);
   // the gallery width can change after the first layout (fonts, scrollbar, window size): redo the rows
   const seenW = new WeakMap(); // react to width changes only (height changes come from our own layout)
