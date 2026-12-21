@@ -1445,6 +1445,19 @@
           ],
           "coords": null,
           "featured": false
+        },
+        "LRM_EXPORT_20190609_155033-01-03.jpeg": {
+          "caption": {
+            "en": "Smoke and neon",
+            "it": "Fumo e neon"
+          },
+          "location": "",
+          "tags": [
+            "night",
+            "people"
+          ],
+          "coords": null,
+          "featured": false
         }
       }
     }
