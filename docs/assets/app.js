@@ -668,7 +668,7 @@
       last.forEach((el, k) => {
         const span = base + (k < extra ? 1 : 0);
         el.style.gridColumn = `span ${span}`;
-        el.style.aspectRatio = `${4 * span} / 5`;
+        el.style.aspectRatio = `${3 * span} / 2`;
       });
     });
   }
