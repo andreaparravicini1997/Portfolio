@@ -436,7 +436,9 @@
     delete fd._gotcha;
     const email = contactEmail();
     // "formsubmit" = free service that forwards the message to your email, no account needed
-    const endpoint = c.formEndpoint === 'formsubmit' ? (email && `https://formsubmit.co/ajax/${email}`) : c.formEndpoint;
+    // formsubmitId = the random string FormSubmit emails you, so the address never appears in the request
+    const fsTarget = c.formsubmitId || email;
+    const endpoint = c.formEndpoint === 'formsubmit' ? (fsTarget && `https://formsubmit.co/ajax/${fsTarget}`) : c.formEndpoint;
     if (endpoint) {
       const btn = $('button[type=submit]', f);
       btn.disabled = true;
