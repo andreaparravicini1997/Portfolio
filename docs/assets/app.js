@@ -293,6 +293,27 @@
 
   // ---------------------------------------------------------------- lightbox
   const lb = { list: [], i: 0, el: null };
+  // One-finger horizontal swipe -> fn(+1 next / -1 previous).
+  // Ignored when a second finger touched (pinch), when the page is zoomed in
+  // (one finger then pans the zoomed photo), or when the move is mostly vertical.
+  function onSwipe(el, fn) {
+    let x0 = null, y0 = 0, pinch = false;
+    const zoomed = () => window.visualViewport && visualViewport.scale > 1.02;
+    el.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 1) { pinch = true; x0 = null; return; }
+      if (!pinch) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }
+    }, { passive: true });
+    const end = (e) => {
+      if (e.touches.length) return; // wait until every finger is lifted
+      if (x0 != null && !pinch && !zoomed() && e.type === 'touchend') {
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) fn(dx < 0 ? 1 : -1);
+      }
+      x0 = null; pinch = false;
+    };
+    el.addEventListener('touchend', end, { passive: true });
+    el.addEventListener('touchcancel', end, { passive: true });
+  }
   function buildLightbox() {
     const el = document.createElement('div');
     el.className = 'lb';
@@ -308,14 +329,7 @@
     $('.lb-prev', el).onclick = () => stepLB(-1);
     $('.lb-next', el).onclick = () => stepLB(1);
     el.addEventListener('click', (e) => { if (e.target === el || e.target.classList.contains('lb-imgwrap')) closeLB(); });
-    let x0 = null;
-    el.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
-    el.addEventListener('touchend', (e) => {
-      if (x0 == null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 50) stepLB(dx < 0 ? 1 : -1);
-      x0 = null;
-    });
+    onSwipe(el, stepLB);
     document.addEventListener('keydown', (e) => {
       if (!el.classList.contains('open')) return;
       if (e.key === 'Escape') closeLB();
@@ -543,9 +557,7 @@
     };
     $$('[data-w]', box).forEach((b) => (b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); show(wIdx + +b.dataset.w); }));
     th.forEach((x, j) => (x.onclick = () => show(j)));
-    let x0 = null;
-    box.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
-    box.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(wIdx + (dx < 0 ? 1 : -1)); x0 = null; });
+    onSwipe(box, (d) => show(wIdx + d));
     show(0);
   }
 
