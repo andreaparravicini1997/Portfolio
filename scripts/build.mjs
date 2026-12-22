@@ -268,8 +268,24 @@ fs.writeFileSync(path.join(OUT, 'data', 'content.js'), contentJs);
 const fingerprint = (rel) => crypto.createHash('md5').update(fs.readFileSync(path.join(OUT, rel))).digest('hex').slice(0, 8);
 const versions = Object.fromEntries(['data/content.js', 'assets/app.js', 'assets/style.css'].map((r) => [r, fingerprint(r)]));
 
-// page titles and descriptions (what Google and link previews show), from site.json
 const escAttr = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+// picture shown when the link is shared (WhatsApp, Instagram, ...): a 1200x630 JPEG of the hero photo.
+// Apps need the full address of the picture, so "url" in site.json must be the site's address.
+let shareTags = '';
+if (siteOut.hero) {
+  const h = photos.find((x) => x.id === siteOut.hero);
+  const base = site.url ? site.url.replace(/\/*$/, '/') : '';
+  const rel = 'img/share.jpg';
+  const dst = path.join(OUT, rel);
+  expected.add(path.normalize(dst));
+  await sharp(path.join(OUT, h.src.split('?')[0])).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 84 }).toFile(dst);
+  shareTags = [['property', 'og:type', 'website'], ...(base ? [['property', 'og:url', base]] : []),
+    ['property', 'og:image', base + imgVer(rel)], ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
+    ['name', 'twitter:card', 'summary_large_image']]
+    .map(([k, n, v]) => `\n  <meta ${k}="${n}" content="${escAttr(v)}">`).join('');
+}
+
+// page titles and descriptions (what Google and link previews show), from site.json
 const pageTitle = `${site.name || 'Portfolio'} — Photography`;
 const pageDesc = site.description || (site.statement && site.statement.en) || '';
 for (const f of fs.readdirSync(OUT).filter((x) => x.endsWith('.html'))) {
@@ -283,9 +299,9 @@ for (const f of fs.readdirSync(OUT).filter((x) => x.endsWith('.html'))) {
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escAttr(pageDesc)}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escAttr(pageTitle)}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escAttr(pageDesc)}$2`)
-    .replace(/\s*<meta property="og:image"[^>]*>/, '')
+    .replace(/\s*<meta (?:property|name)="(?:og:type|og:url|og:image[^"]*|twitter:card)"[^>]*>/g, '')
     .replace(/(<meta property="og:description"[^>]*>)/,
-      siteOut.hero ? `$1\n  <meta property="og:image" content="${photos.find((x) => x.id === siteOut.hero).thumb}">` : '$1');
+      (m) => m + shareTags);
   fs.writeFileSync(file, html);
 }
 

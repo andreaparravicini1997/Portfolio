@@ -330,6 +330,7 @@
     $('.lb-next', el).onclick = () => stepLB(1);
     el.addEventListener('click', (e) => { if (e.target === el || e.target.classList.contains('lb-imgwrap')) closeLB(); });
     onSwipe(el, stepLB);
+    window.addEventListener('popstate', () => { if (el.classList.contains('open')) hideLB(); });
     document.addEventListener('keydown', (e) => {
       if (!el.classList.contains('open')) return;
       if (e.key === 'Escape') closeLB();
@@ -347,10 +348,17 @@
     labelsLB();
     lb.el.classList.toggle('single', list.length < 2);
     showLB();
+    // one extra step in the browser history: the phone's Back button closes the photo, not the page
+    if (!lb.el.classList.contains('open')) history.pushState({ lb: 1 }, '');
     lb.el.classList.add('open');
     document.documentElement.classList.add('noscroll');
   }
-  function closeLB() { lb.el.classList.remove('open'); document.documentElement.classList.remove('noscroll'); }
+  function hideLB() { lb.el.classList.remove('open'); document.documentElement.classList.remove('noscroll'); }
+  function closeLB() {
+    if (!lb.el.classList.contains('open')) return;
+    hideLB();
+    if (history.state?.lb) history.back(); // remove the extra step added by openLB
+  }
   function stepLB(d) { if (lb.list.length < 2) return; lb.i = (lb.i + d + lb.list.length) % lb.list.length; showLB(); }
   function showLB() {
     const p = lb.list[lb.i];
@@ -377,7 +385,7 @@
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-    document.head.appendChild(css);
+    document.head.prepend(css); // before style.css, so the site's own colours win over Leaflet's (light) ones
     return new Promise((res, rej) => {
       const s = document.createElement('script');
       s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
@@ -409,7 +417,7 @@
     data.places.filter((p) => p.coords).forEach((p) => {
       pts.push(p.coords);
       const c = byId[p.cover];
-      placeMarkers.push(L.marker(p.coords, { icon: L.divIcon({ className: 'pin-place', html: `<span>${esc(tr(p.title))}</span>`, iconSize: null }) })
+      placeMarkers.push(L.marker(p.coords, { icon: L.divIcon({ className: 'pin-place', html: `<span>${esc(tr(p.title))}</span>`, iconSize: null }), zIndexOffset: 1000 })
         .addTo(map)
         .bindPopup(`<a href="place.html?p=${p.slug}" class="map-pop"><img src="${c.thumb}" alt=""><strong>${esc(tr(p.title))}</strong><small>${count(p.photos.length)} · ${t('map.open')} →</small></a>`));
     });

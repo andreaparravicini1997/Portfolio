@@ -1075,20 +1075,20 @@
       }
     },
     {
-      "folder": "Monza",
-      "slug": "monza",
+      "folder": "Speed",
+      "slug": "speed",
       "title": {
-        "en": "Monza",
-        "it": "Monza"
+        "en": "Speed",
+        "it": "Velocità"
       },
       "year": "2026",
       "coords": [
-        45.6156,
-        9.2811
+        45.768,
+        9.274
       ],
       "intro": {
-        "en": "Not a journey, but a home race: the Italian Grand Prix at Monza, chasing speed with slow shutter speeds.",
-        "it": "Non un viaggio, ma una gara di casa: il Gran Premio d'Italia a Monza, inseguendo la velocità con tempi lenti."
+        "en": "Two races close to home. The Italian Grand Prix at Monza, and Il Lombardia, the last great cycling classic of the season, on the climb to the Madonna del Ghisallo above Lake Como. Slow shutter speeds to chase the riders and the cars, and a look at the people who wait for hours to see them for a few seconds.",
+        "it": "Due gare vicino a casa. Il Gran Premio d'Italia a Monza e Il Lombardia, l'ultima grande classica del ciclismo della stagione, sulla salita della Madonna del Ghisallo sopra il Lago di Como. Tempi lenti per inseguire auto e corridori, e uno sguardo alla gente che aspetta ore per vederli passare in pochi secondi."
       },
       "cover": "Rosso in motion.jpeg",
       "photos": {
@@ -1101,7 +1101,10 @@
           "tags": [
             "motorsport"
           ],
-          "coords": null,
+          "coords": [
+            45.6156,
+            9.2811
+          ],
           "featured": true
         },
         "Side by side.jpeg": {
@@ -1140,27 +1143,7 @@
         "Rosso in motion (duplicate).jpeg": {
           "hidden": true,
           "note": "same photo as Rosso in motion.jpeg"
-        }
-      }
-    },
-    {
-      "folder": "Il Lombardia 2026",
-      "slug": "il-lombardia-2026",
-      "title": {
-        "en": "Il Lombardia",
-        "it": "Il Lombardia"
-      },
-      "year": "2026",
-      "coords": [
-        45.9206,
-        9.2665
-      ],
-      "intro": {
-        "en": "The autumn classic, the last Monument of the season. On the final ramps of the Madonna del Ghisallo, the cyclists' sanctuary above Lake Como: riders flying past, and the people who wait for hours to see them for a few seconds.",
-        "it": "La classica d'autunno, l'ultimo Monumento della stagione. Sugli ultimi tornanti della Madonna del Ghisallo, il santuario dei ciclisti sopra il Lago di Como: i corridori che sfrecciano, e la gente che aspetta ore per vederli passare in pochi secondi."
-      },
-      "cover": "The rainbow jersey.jpeg",
-      "photos": {
+        },
         "The rainbow jersey.jpeg": {
           "caption": {
             "en": "The rainbow jersey",
@@ -1211,7 +1194,10 @@
             "street",
             "people"
           ],
-          "coords": null,
+          "coords": [
+            45.9206,
+            9.2665
+          ],
           "featured": true,
           "trim": true
         },
