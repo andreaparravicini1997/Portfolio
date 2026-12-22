@@ -69,8 +69,10 @@ let changed = false;
 fs.mkdirSync(SRC, { recursive: true });
 // "Profile" is a special folder: pictures of you for the About page, not a gallery
 const PROFILE_DIR = 'Profile';
+// "NOT_TO_CONSIDER" is a parking folder: photos in there never go on the site
+const SKIP_DIRS = [PROFILE_DIR, 'NOT_TO_CONSIDER'].map((x) => x.toLowerCase());
 const folders = fs.readdirSync(SRC, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && d.name.toLowerCase() !== PROFILE_DIR.toLowerCase()).map((d) => d.name);
+  .filter((d) => d.isDirectory() && !SKIP_DIRS.includes(d.name.toLowerCase())).map((d) => d.name);
 for (const folder of folders) {
   let p = data.places.find((x) => x.folder === folder);
   if (!p) {

@@ -16,21 +16,9 @@
         "en": "Autumn in Japan, from Tokyo to Osaka: red maples, Mount Fuji appearing between the clouds, quiet temples and loud streets.",
         "it": "Autunno in Giappone, da Tokyo a Osaka: aceri rossi, il Fuji che compare tra le nuvole, templi silenziosi e strade rumorose."
       },
-      "cover": "IMG_9551(1).jpeg",
+      "cover": "Under the trees.jpeg",
       "photos": {
-        "IMG_9276.jpeg": {
-          "caption": {
-            "en": "Koi",
-            "it": "Koi"
-          },
-          "location": "Tokyo",
-          "tags": [
-            "wildlife"
-          ],
-          "coords": null,
-          "featured": false
-        },
-        "IMG_9281.jpeg": {
+        "Vending machines.jpeg": {
           "caption": {
             "en": "Vending machines",
             "it": "Distributori automatici"
@@ -45,7 +33,7 @@
           ],
           "featured": false
         },
-        "IMG_9430.jpeg": {
+        "Level crossing.jpeg": {
           "caption": {
             "en": "Level crossing",
             "it": "Passaggio a livello"
@@ -57,7 +45,7 @@
           "coords": null,
           "featured": false
         },
-        "IMG_9467.jpeg": {
+        "Tokyo Tower in autumn.jpeg": {
           "caption": {
             "en": "Tokyo Tower in autumn",
             "it": "La Tokyo Tower in autunno"
@@ -72,7 +60,7 @@
           ],
           "featured": false
         },
-        "IMG_9491.jpeg": {
+        "Tokyo Tower from the street.jpeg": {
           "caption": {
             "en": "Tokyo Tower from the street",
             "it": "La Tokyo Tower dalla strada"
@@ -85,7 +73,7 @@
           "coords": null,
           "featured": false
         },
-        "20261201_102543.jpeg": {
+        "Fuji.jpeg": {
           "caption": {
             "en": "Fuji",
             "it": "Fuji"
@@ -98,7 +86,7 @@
           "coords": null,
           "featured": true
         },
-        "IMG_9548.jpeg": {
+        "Fuji and red maples.jpeg": {
           "caption": {
             "en": "Fuji and red maples",
             "it": "Il Fuji e gli aceri rossi"
@@ -113,7 +101,7 @@
           ],
           "featured": false
         },
-        "IMG_9551(1).jpeg": {
+        "Under the trees.jpeg": {
           "caption": {
             "en": "Under the trees",
             "it": "Sotto gli alberi"
@@ -129,7 +117,7 @@
           ],
           "featured": false
         },
-        "IMG_9577 (3).jpeg": {
+        "Fuji above the town.jpeg": {
           "caption": {
             "en": "Fuji above the town",
             "it": "Il Fuji sopra il paese"
@@ -145,7 +133,7 @@
           ],
           "featured": false
         },
-        "IMG_9593.jpeg": {
+        "Chureito Pagoda.jpeg": {
           "caption": {
             "en": "Chureito Pagoda",
             "it": "La pagoda Chureito"
@@ -162,7 +150,7 @@
           ],
           "featured": true
         },
-        "IMG_9661.jpeg": {
+        "In motion.jpeg": {
           "caption": {
             "en": "In motion",
             "it": "In movimento"
@@ -174,7 +162,7 @@
           "coords": null,
           "featured": false
         },
-        "IMG_9786.jpeg": {
+        "Fushimi Inari.jpeg": {
           "caption": {
             "en": "Fushimi Inari",
             "it": "Fushimi Inari"
@@ -189,7 +177,7 @@
           ],
           "featured": true
         },
-        "IMG_9810.jpeg": {
+        "Kimono.jpeg": {
           "caption": {
             "en": "Kimono",
             "it": "Kimono"
@@ -205,7 +193,7 @@
           ],
           "featured": false
         },
-        "IMG_9839.jpeg": {
+        "A pagoda between the cedars.jpeg": {
           "caption": {
             "en": "A pagoda between the cedars",
             "it": "Una pagoda tra i cedri"
@@ -221,7 +209,7 @@
           ],
           "featured": false
         },
-        "IMG_9860.jpeg": {
+        "Yasaka Pagoda.jpeg": {
           "caption": {
             "en": "Yasaka Pagoda",
             "it": "La pagoda Yasaka"
@@ -237,7 +225,7 @@
           ],
           "featured": false
         },
-        "IMG_9881 (1).jpeg": {
+        "Koi and maple leaves.jpeg": {
           "caption": {
             "en": "Koi and maple leaves",
             "it": "Koi e foglie d'acero"
@@ -249,7 +237,7 @@
           "coords": null,
           "featured": false
         },
-        "IMG_9922.jpeg": {
+        "The deer of Nara.jpeg": {
           "caption": {
             "en": "The deer of Nara",
             "it": "I cervi di Nara"
@@ -264,7 +252,7 @@
           ],
           "featured": true
         },
-        "20261206_102818.jpeg": {
+        "Market street.jpeg": {
           "caption": {
             "en": "Market street",
             "it": "Al mercato"
@@ -278,7 +266,7 @@
           "coords": null,
           "featured": false
         },
-        "20261207_140920 (1).jpeg": {
+        "Behind the counter.jpeg": {
           "caption": {
             "en": "Behind the counter",
             "it": "Dietro il bancone"
@@ -292,7 +280,7 @@
           "coords": null,
           "featured": false
         },
-        "20261207_160329.jpeg": {
+        "Dotonbori.jpeg": {
           "caption": {
             "en": "Dotonbori",
             "it": "Dotonbori"
@@ -324,21 +312,9 @@
         "en": "Red dunes, white salt pans and endless horizons in the Namib desert. A road trip through one of the oldest and emptiest landscapes on Earth.",
         "it": "Dune rosse, distese di sale bianco e orizzonti infiniti nel deserto del Namib. Un viaggio on the road in uno dei paesaggi più antichi e vuoti della Terra."
       },
-      "cover": "1000255210.jpg",
+      "cover": "Deadvlei.jpg",
       "photos": {
-        "1000251670.jpg": {
-          "caption": {
-            "en": "Savannah",
-            "it": "Savana"
-          },
-          "location": "Namibia",
-          "tags": [
-            "landscape"
-          ],
-          "coords": null,
-          "featured": false
-        },
-        "1000251684.jpg": {
+        "Sunset.jpg": {
           "caption": {
             "en": "Sunset",
             "it": "Tramonto"
@@ -351,7 +327,7 @@
           "coords": null,
           "featured": false
         },
-        "1000251819.jpg": {
+        "The road ahead.jpg": {
           "caption": {
             "en": "The road ahead",
             "it": "La strada davanti"
@@ -363,7 +339,7 @@
           "coords": null,
           "featured": false
         },
-        "1000251820.jpg": {
+        "Wild horses.jpg": {
           "caption": {
             "en": "Wild horses",
             "it": "Cavalli selvaggi"
@@ -379,7 +355,7 @@
           ],
           "featured": true
         },
-        "1000251900.jpg": {
+        "Last light.jpg": {
           "caption": {
             "en": "Last light",
             "it": "Ultima luce"
@@ -391,7 +367,7 @@
           "coords": null,
           "featured": false
         },
-        "1000252759.jpg": {
+        "D707.jpg": {
           "caption": {
             "en": "D707",
             "it": "D707"
@@ -403,7 +379,7 @@
           "coords": null,
           "featured": false
         },
-        "1000252779.jpg": {
+        "Red line.jpg": {
           "caption": {
             "en": "Red line",
             "it": "Linea rossa"
@@ -415,7 +391,7 @@
           "coords": null,
           "featured": false
         },
-        "1000253106.jpg": {
+        "Alone in the valley.jpg": {
           "caption": {
             "en": "Alone in the valley",
             "it": "Soli nella valle"
@@ -427,7 +403,7 @@
           "coords": null,
           "featured": false
         },
-        "1000253109 (1).jpg": {
+        "On the ridge.jpg": {
           "caption": {
             "en": "On the ridge",
             "it": "Sulla cresta"
@@ -443,7 +419,7 @@
           ],
           "featured": false
         },
-        "1000255210.jpg": {
+        "Deadvlei.jpg": {
           "caption": {
             "en": "Deadvlei",
             "it": "Deadvlei"
@@ -458,7 +434,7 @@
           ],
           "featured": true
         },
-        "1000253298.jpg": {
+        "Room with a view.jpg": {
           "caption": {
             "en": "Room with a view",
             "it": "Camera con vista"
@@ -471,7 +447,7 @@
           "coords": null,
           "featured": false
         },
-        "1000253299.jpg": {
+        "Breakfast in the desert.jpg": {
           "caption": {
             "en": "Breakfast in the desert",
             "it": "Colazione nel deserto"
@@ -483,7 +459,7 @@
           "coords": null,
           "featured": false
         },
-        "1000253661.jpg": {
+        "A car among the dunes.jpg": {
           "caption": {
             "en": "A car among the dunes",
             "it": "Un'auto tra le dune"
@@ -495,22 +471,7 @@
           "coords": null,
           "featured": false
         },
-        "1000253663.jpg": {
-          "caption": {
-            "en": "Where the dunes meet the ocean",
-            "it": "Dove le dune incontrano l'oceano"
-          },
-          "location": "Sandwich Harbour",
-          "tags": [
-            "landscape"
-          ],
-          "coords": [
-            -23.37,
-            14.5
-          ],
-          "featured": true
-        },
-        "1000253662.jpg": {
+        "Fishermen.jpg": {
           "caption": {
             "en": "Fishermen",
             "it": "Pescatori"
@@ -524,7 +485,7 @@
           "coords": null,
           "featured": false
         },
-        "1000253669.jpg": {
+        "Our shadows on the dune.jpg": {
           "caption": {
             "en": "Our shadows on the dune",
             "it": "Le nostre ombre sulla duna"
@@ -537,7 +498,7 @@
           "coords": null,
           "featured": true
         },
-        "1000253924 (1).jpg": {
+        "Springboks.jpg": {
           "caption": {
             "en": "Springboks",
             "it": "Springbok"
@@ -549,7 +510,7 @@
           "coords": null,
           "featured": false
         },
-        "1000253664.jpg": {
+        "Spitzkoppe.jpg": {
           "caption": {
             "en": "Spitzkoppe",
             "it": "Spitzkoppe"
@@ -564,7 +525,7 @@
           ],
           "featured": false
         },
-        "1000253666.jpg": {
+        "Backlight.jpg": {
           "caption": {
             "en": "Backlight",
             "it": "Controluce"
@@ -594,9 +555,9 @@
         "en": "From the Pacific coast to the high Andes: desert dunes, mountains striped with colour, and the stones of Machu Picchu.",
         "it": "Dalla costa del Pacifico alle Ande: dune nel deserto, montagne a strisce di colore e le pietre di Machu Picchu."
       },
-      "cover": "1000233367.jpg",
+      "cover": "Machu Picchu.jpg",
       "photos": {
-        "1000230248.jpg": {
+        "A boat in the fog.jpg": {
           "caption": {
             "en": "A boat in the fog",
             "it": "Una barca nella nebbia"
@@ -608,7 +569,7 @@
           "coords": null,
           "featured": false
         },
-        "1000230257.jpg": {
+        "Where the desert ends.jpg": {
           "caption": {
             "en": "Where the desert ends",
             "it": "Dove finisce il deserto"
@@ -623,7 +584,7 @@
           ],
           "featured": false
         },
-        "1000230260.jpg": {
+        "Dunes.jpg": {
           "caption": {
             "en": "Dunes",
             "it": "Dune"
@@ -638,7 +599,7 @@
           ],
           "featured": false
         },
-        "1000230616.jpg": {
+        "Blue and orange.jpg": {
           "caption": {
             "en": "Blue and orange",
             "it": "Blu e arancione"
@@ -653,7 +614,7 @@
           ],
           "featured": true
         },
-        "1000230990 (2).jpg": {
+        "Alone in the highlands.jpg": {
           "caption": {
             "en": "Alone in the highlands",
             "it": "Da solo sull'altopiano"
@@ -666,7 +627,7 @@
           "coords": null,
           "featured": false
         },
-        "1000231010.jpg": {
+        "Under the Milky Way.jpg": {
           "caption": {
             "en": "Under the Milky Way",
             "it": "Sotto la Via Lattea"
@@ -680,7 +641,7 @@
           "coords": null,
           "featured": false
         },
-        "1000232168.jpg": {
+        "Rainbow Mountain.jpg": {
           "caption": {
             "en": "Rainbow Mountain",
             "it": "Montagna Arcobaleno"
@@ -696,7 +657,7 @@
           ],
           "featured": true
         },
-        "1000232169.jpg": {
+        "Red Valley.jpg": {
           "caption": {
             "en": "Red Valley",
             "it": "Valle Rossa"
@@ -711,20 +672,7 @@
           ],
           "featured": false
         },
-        "1000232172.jpg": {
-          "caption": {
-            "en": "Looking at the glacier",
-            "it": "Guardando il ghiacciaio"
-          },
-          "location": "Ausangate",
-          "tags": [
-            "landscape",
-            "people"
-          ],
-          "coords": null,
-          "featured": false
-        },
-        "1000232174.jpg": {
+        "The Red Valley from above.jpg": {
           "caption": {
             "en": "The Red Valley from above",
             "it": "La Valle Rossa dall'alto"
@@ -737,7 +685,7 @@
           "coords": null,
           "featured": false
         },
-        "1000232183.jpg": {
+        "On the ridge.jpg": {
           "caption": {
             "en": "On the ridge",
             "it": "Sulla cresta"
@@ -750,7 +698,7 @@
           "coords": null,
           "featured": false
         },
-        "1000232386.jpg": {
+        "Through the arch.jpg": {
           "caption": {
             "en": "Through the arch",
             "it": "Attraverso l'arco"
@@ -762,7 +710,7 @@
           "coords": null,
           "featured": false
         },
-        "1000232613.jpg": {
+        "White horse.jpg": {
           "caption": {
             "en": "White horse",
             "it": "Cavallo bianco"
@@ -775,7 +723,7 @@
           "coords": null,
           "featured": false
         },
-        "1000233367.jpg": {
+        "Machu Picchu.jpg": {
           "caption": {
             "en": "Machu Picchu",
             "it": "Machu Picchu"
@@ -790,19 +738,6 @@
             -72.545
           ],
           "featured": true
-        },
-        "1000233375.jpg": {
-          "caption": {
-            "en": "Looking at Machu Picchu",
-            "it": "Guardando Machu Picchu"
-          },
-          "location": "Machu Picchu",
-          "tags": [
-            "landscape",
-            "people"
-          ],
-          "coords": null,
-          "featured": false
         }
       }
     },
@@ -822,21 +757,9 @@
         "en": "Two trips: volcanoes and temples in Java, the islands of Komodo, and the quiet sea of North Sulawesi.",
         "it": "Due viaggi: vulcani e templi a Giava, le isole di Komodo e il mare tranquillo del Nord Sulawesi."
       },
-      "cover": "1000204528.jpg",
+      "cover": "Padar viewpoint.jpg",
       "photos": {
-        "1000203008.jpg": {
-          "caption": {
-            "en": "Waterfall",
-            "it": "Cascata"
-          },
-          "location": "Java",
-          "tags": [
-            "landscape"
-          ],
-          "coords": null,
-          "featured": false
-        },
-        "1000203743.jpg": {
+        "Waiting for sunrise.jpg": {
           "caption": {
             "en": "Waiting for sunrise",
             "it": "Aspettando l'alba"
@@ -852,7 +775,7 @@
           ],
           "featured": false
         },
-        "1000203928 (1).jpg": {
+        "Borobudur.jpg": {
           "caption": {
             "en": "Borobudur",
             "it": "Borobudur"
@@ -867,7 +790,7 @@
           ],
           "featured": false
         },
-        "1000204097.jpg": {
+        "Island.jpg": {
           "caption": {
             "en": "Island",
             "it": "Isola"
@@ -882,7 +805,7 @@
           ],
           "featured": false
         },
-        "1000204100 (1).jpg": {
+        "Boats in the shallows.jpg": {
           "caption": {
             "en": "Boats in the shallows",
             "it": "Barche sull'acqua bassa"
@@ -894,7 +817,7 @@
           "coords": null,
           "featured": false
         },
-        "1000204524.jpg": {
+        "Padar after sunset.jpg": {
           "caption": {
             "en": "Padar after sunset",
             "it": "Padar dopo il tramonto"
@@ -906,7 +829,7 @@
           "coords": null,
           "featured": false
         },
-        "1000204528.jpg": {
+        "Padar viewpoint.jpg": {
           "caption": {
             "en": "Padar viewpoint",
             "it": "Il belvedere di Padar"
@@ -921,7 +844,7 @@
           ],
           "featured": true
         },
-        "1000204531.jpg": {
+        "Timor deer on the shore.jpg": {
           "caption": {
             "en": "Timor deer on the shore",
             "it": "Cervo di Timor sulla riva"
@@ -933,19 +856,7 @@
           "coords": null,
           "featured": true
         },
-        "IMG_8175.jpeg": {
-          "caption": {
-            "en": "Indonesian flag",
-            "it": "Bandiera indonesiana"
-          },
-          "location": "North Sulawesi",
-          "tags": [
-            "landscape"
-          ],
-          "coords": null,
-          "featured": false
-        },
-        "IMG_8222.jpeg": {
+        "Boats at sunset.jpeg": {
           "caption": {
             "en": "Boats at sunset",
             "it": "Barche al tramonto"
@@ -957,7 +868,7 @@
           "coords": null,
           "featured": false
         },
-        "IMG_8225.jpeg": {
+        "Pier at dusk.jpeg": {
           "caption": {
             "en": "Pier at dusk",
             "it": "Pontile al crepuscolo"
@@ -970,7 +881,7 @@
           "coords": null,
           "featured": false
         },
-        "1000283129.jpeg": {
+        "On the boat.jpeg": {
           "caption": {
             "en": "On the boat",
             "it": "Sulla barca"
@@ -982,19 +893,7 @@
           "coords": null,
           "featured": false
         },
-        "IMG_8246.jpeg": {
-          "caption": {
-            "en": "Water",
-            "it": "Acqua"
-          },
-          "location": "North Sulawesi",
-          "tags": [
-            "landscape"
-          ],
-          "coords": null,
-          "featured": false
-        },
-        "20260821_165435.jpeg": {
+        "Black sand beach.jpeg": {
           "caption": {
             "en": "Black sand beach",
             "it": "Spiaggia di sabbia nera"
@@ -1007,19 +906,7 @@
           "coords": null,
           "featured": false
         },
-        "IMG_8417.jpeg": {
-          "caption": {
-            "en": "Open sea",
-            "it": "Mare aperto"
-          },
-          "location": "North Sulawesi",
-          "tags": [
-            "landscape"
-          ],
-          "coords": null,
-          "featured": false
-        },
-        "IMG_8706.jpeg": {
+        "Village street.jpeg": {
           "caption": {
             "en": "Village street",
             "it": "Strada di villaggio"
@@ -1049,9 +936,9 @@
         "en": "North Vietnam by motorbike: the Ha Giang loop between clouds and mountains, the chaos of Hanoi and the calm waters of Ninh Binh.",
         "it": "Il nord del Vietnam in moto: il loop di Ha Giang tra nuvole e montagne, il caos di Hanoi e le acque calme di Ninh Binh."
       },
-      "cover": "1000166458.jpg",
+      "cover": "Mountains in the clouds.jpg",
       "photos": {
-        "1000166188.jpg": {
+        "On the road.jpg": {
           "caption": {
             "en": "On the road",
             "it": "In strada"
@@ -1064,7 +951,7 @@
           "coords": null,
           "featured": false
         },
-        "1000166190.jpg": {
+        "Switchbacks.jpg": {
           "caption": {
             "en": "Switchbacks",
             "it": "Tornanti"
@@ -1076,7 +963,7 @@
           "coords": null,
           "featured": false
         },
-        "1000166458.jpg": {
+        "Mountains in the clouds.jpg": {
           "caption": {
             "en": "Mountains in the clouds",
             "it": "Montagne tra le nuvole"
@@ -1091,7 +978,7 @@
           ],
           "featured": false
         },
-        "1000166460.jpg": {
+        "Nho Que river.jpg": {
           "caption": {
             "en": "Nho Que river",
             "it": "Il fiume Nho Que"
@@ -1103,7 +990,7 @@
           "coords": null,
           "featured": false
         },
-        "1000167819.jpg": {
+        "Train Street.jpg": {
           "caption": {
             "en": "Train Street",
             "it": "Train Street"
@@ -1119,7 +1006,7 @@
           ],
           "featured": true
         },
-        "1000168996.jpg": {
+        "Rowing among the karsts.jpg": {
           "caption": {
             "en": "Rowing among the karsts",
             "it": "Remando tra i carsici"
@@ -1153,9 +1040,9 @@
         "en": "White marble in Abu Dhabi and the tallest tower in the world in Dubai.",
         "it": "Marmo bianco ad Abu Dhabi e la torre più alta del mondo a Dubai."
       },
-      "cover": "1000190842.jpg",
+      "cover": "Sheikh Zayed Grand Mosque.jpg",
       "photos": {
-        "1000190842.jpg": {
+        "Sheikh Zayed Grand Mosque.jpg": {
           "caption": {
             "en": "Sheikh Zayed Grand Mosque",
             "it": "Grande Moschea dello Sceicco Zayed"
@@ -1170,7 +1057,7 @@
           ],
           "featured": true
         },
-        "1000191033.jpg": {
+        "Burj Khalifa.jpg": {
           "caption": {
             "en": "Burj Khalifa",
             "it": "Burj Khalifa"
@@ -1183,19 +1070,6 @@
             25.1972,
             55.2744
           ],
-          "featured": false
-        },
-        "1000191037 (1).jpg": {
-          "caption": {
-            "en": "Framing Dubai",
-            "it": "Incorniciare Dubai"
-          },
-          "location": "Dubai",
-          "tags": [
-            "architecture",
-            "people"
-          ],
-          "coords": null,
           "featured": false
         }
       }
@@ -1216,9 +1090,9 @@
         "en": "Not a journey, but a home race: the Italian Grand Prix at Monza, chasing speed with slow shutter speeds.",
         "it": "Non un viaggio, ma una gara di casa: il Gran Premio d'Italia a Monza, inseguendo la velocità con tempi lenti."
       },
-      "cover": "1000286197.jpg.jpeg",
+      "cover": "Rosso in motion.jpeg",
       "photos": {
-        "1000286197.jpg.jpeg": {
+        "Rosso in motion.jpeg": {
           "caption": {
             "en": "Rosso in motion",
             "it": "Rosso in movimento"
@@ -1230,7 +1104,7 @@
           "coords": null,
           "featured": true
         },
-        "1000286198.jpg.jpeg": {
+        "Side by side.jpeg": {
           "caption": {
             "en": "Side by side",
             "it": "Fianco a fianco"
@@ -1242,7 +1116,7 @@
           "coords": null,
           "featured": false
         },
-        "1000286205.jpg.jpeg": {
+        "Red on grey.jpeg": {
           "caption": {
             "en": "Red on grey",
             "it": "Rosso sul grigio"
@@ -1255,17 +1129,17 @@
           "coords": null,
           "featured": false
         },
-        "IMG_8850.jpeg": {
+        "Red on grey (duplicate).jpeg": {
           "hidden": true,
-          "note": "same photo as 1000286205.jpg.jpeg"
+          "note": "same photo as Red on grey.jpeg"
         },
-        "IMG_8941.jpeg": {
+        "Side by side (duplicate).jpeg": {
           "hidden": true,
-          "note": "same photo as 1000286198.jpg.jpeg"
+          "note": "same photo as Side by side.jpeg"
         },
-        "IMG_8988.jpeg": {
+        "Rosso in motion (duplicate).jpeg": {
           "hidden": true,
-          "note": "same photo as 1000286197.jpg.jpeg"
+          "note": "same photo as Rosso in motion.jpeg"
         }
       }
     },
@@ -1285,9 +1159,9 @@
         "en": "The autumn classic, the last Monument of the season. On the final ramps of the Madonna del Ghisallo, the cyclists' sanctuary above Lake Como: riders flying past, and the people who wait for hours to see them for a few seconds.",
         "it": "La classica d'autunno, l'ultimo Monumento della stagione. Sugli ultimi tornanti della Madonna del Ghisallo, il santuario dei ciclisti sopra il Lago di Como: i corridori che sfrecciano, e la gente che aspetta ore per vederli passare in pochi secondi."
       },
-      "cover": "1000290420.jpg.jpeg",
+      "cover": "The rainbow jersey.jpeg",
       "photos": {
-        "1000290420.jpg.jpeg": {
+        "The rainbow jersey.jpeg": {
           "caption": {
             "en": "The rainbow jersey",
             "it": "La maglia iridata"
@@ -1300,7 +1174,7 @@
           "featured": false,
           "trim": true
         },
-        "1000290419.jpg.jpeg": {
+        "Along the lake.jpeg": {
           "caption": {
             "en": "Along the lake",
             "it": "Lungo il lago"
@@ -1313,7 +1187,7 @@
           "featured": false,
           "trim": true
         },
-        "1000290421.jpg.jpeg": {
+        "Inside the bunch.jpeg": {
           "caption": {
             "en": "Inside the bunch",
             "it": "Dentro il gruppo"
@@ -1326,7 +1200,7 @@
           "featured": false,
           "trim": true
         },
-        "1000290422.jpg.jpeg": {
+        "Waiting for the riders.jpeg": {
           "caption": {
             "en": "Waiting for the riders",
             "it": "Aspettando i corridori"
@@ -1341,7 +1215,7 @@
           "featured": true,
           "trim": true
         },
-        "1000290423.jpg.jpeg": {
+        "Roadside fans.jpeg": {
           "caption": {
             "en": "Roadside fans",
             "it": "Tifosi a bordo strada"
@@ -1371,9 +1245,9 @@
         "en": "Not from a trip: things that caught my eye closer to home.",
         "it": "Non da un viaggio: cose che mi hanno colpito più vicino a casa."
       },
-      "cover": "1000223240.jpg",
+      "cover": "By the lake.jpg",
       "photos": {
-        "1000223240.jpg": {
+        "By the lake.jpg": {
           "caption": {
             "en": "By the lake",
             "it": "Sul lago"
@@ -1385,7 +1259,7 @@
           "coords": null,
           "featured": false
         },
-        "1000162960.jpg": {
+        "Catamaran.jpg": {
           "caption": {
             "en": "Catamaran",
             "it": "Catamarano"
@@ -1397,19 +1271,7 @@
           "coords": null,
           "featured": false
         },
-        "1000162864.jpg": {
-          "caption": {
-            "en": "Blue",
-            "it": "Blu"
-          },
-          "location": "",
-          "tags": [
-            "landscape"
-          ],
-          "coords": null,
-          "featured": false
-        },
-        "1000164884.jpg": {
+        "Afternoon nap.jpg": {
           "caption": {
             "en": "Afternoon nap",
             "it": "Pisolino"
@@ -1421,7 +1283,7 @@
           "coords": null,
           "featured": false
         },
-        "1000267261.jpg": {
+        "Waiting by the window.jpg": {
           "caption": {
             "en": "Waiting by the window",
             "it": "In attesa alla finestra"
@@ -1433,7 +1295,7 @@
           "coords": null,
           "featured": false
         },
-        "LRM_EXPORT_20190609_154739-02-01.jpeg": {
+        "Live.jpeg": {
           "caption": {
             "en": "Live",
             "it": "Dal vivo"
@@ -1446,7 +1308,7 @@
           "coords": null,
           "featured": false
         },
-        "LRM_EXPORT_20190609_155033-01-03.jpeg": {
+        "Smoke and neon.jpeg": {
           "caption": {
             "en": "Smoke and neon",
             "it": "Fumo e neon"
