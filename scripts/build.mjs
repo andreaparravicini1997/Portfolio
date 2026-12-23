@@ -224,7 +224,8 @@ const siteOut = { ...site, hero: photos.some((x) => x.id === hero) ? hero : null
   siteOut.about.photos = ph;
   siteOut.about.photo = ph[0] || null;
 }
-// optional banner choices: "banners": { "about": "Folder/file.jpg", ... } and "homeSlides": ["Folder/file.jpg", ...]
+// optional banner choices: "banners": { "about": "Folder/file.jpg", ... } "homeSlides": ["Folder/file.jpg", ...]
+// (the Home banner) and "homeSelection": [...] (the best photos right under it, in this order)
 const known = (id) => photos.some((x) => x.id === id);
 if (site.banners) {
   siteOut.banners = {};
@@ -233,8 +234,9 @@ if (site.banners) {
     if (known(id)) siteOut.banners[pg] = id; else console.warn(`! banners.${pg}: photo not found: ${v}`);
   }
 }
-if (Array.isArray(site.homeSlides)) {
-  siteOut.homeSlides = site.homeSlides.map((v) => [v, ref(v)]).filter(([v, id]) => known(id) || console.warn(`! homeSlides: photo not found: ${v}`)).map(([, id]) => id);
+for (const key of ['homeSlides', 'homeSelection']) {
+  if (!Array.isArray(site[key])) continue;
+  siteOut[key] = site[key].map((v) => [v, ref(v)]).filter(([v, id]) => known(id) || console.warn(`! ${key}: photo not found: ${v}`)).map(([, id]) => id);
 }
 // the email is written encoded, so robots scanning the site for addresses don't find it as plain text
 if (site.contact?.email) {

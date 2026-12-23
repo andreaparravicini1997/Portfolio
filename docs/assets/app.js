@@ -130,6 +130,9 @@
       </a>`).join('')}</div>`;
   }
 
+  // the best photos on Home (fillSelection() arranges them in rows)
+  const selection = (photos, key) => grid(photos, key).replace('class="grid"', 'class="sel"');
+
   // mosaic: photos of different sizes that fill every gap (used by Explore)
   function mosaic(photos, key, bigId) {
     lists[key] = photos;
@@ -175,21 +178,15 @@
       const pool = featuredList();
       const chosen = (data.site.homeSlides || []).map((id) => byId[id]).filter(Boolean);
       const slides = chosen.length ? chosen : [hero, ...wideOnes(pool).filter((p) => p !== hero)].slice(0, 5);
-      const wide = wideOnes(pool);
-      lists.wide = wide;
+      const best = (data.site.homeSelection || []).map((id) => byId[id]).filter(Boolean);
+      const sel = best.length ? best : pool.slice(0, 12);
       const paras = tr(data.site.about?.text) || [];
       return {
         banner: banner(slides, data.site.name, t('home.photography'), tr(data.site.statement), 'big'),
-        body: `${sec(t('home.places'))}${tiles()}
+        body: `${sec(t('home.selected'))}${selection(sel, 'best')}
+          ${sec(t('home.places'))}${tiles()}
           ${paras.length ? `<div class="text">${paras.slice(0, 3).map((x) => `<p>${esc(x)}</p>`).join('')}
             <p><a class="more" href="about.html">${t('home.readMore')}</a></p></div>` : ''}
-          ${wide.length ? `${sec(t('home.selected'))}
-          <div class="wide" id="wide">
-            ${wide.map((p, i) => `<a href="#" class="w" data-list="wide" data-i="${i}" style="--c:${p.color}"><img src="${p.src}" alt="${esc(tr(p.caption))}" loading="${i < 2 ? 'eager' : 'lazy'}" draggable="false"></a>`).join('')}
-            <button class="w-arr l" data-w="-1" aria-label="${t('ui.prev')}">‹</button><button class="w-arr r" data-w="1" aria-label="${t('ui.next')}">›</button>
-            <div class="w-cap" id="wcap"></div>
-          </div>
-          <div class="thumbs" id="thumbs">${wide.map((p, i) => `<img src="${p.thumb}" alt="" data-t="${i}" loading="lazy" draggable="false">`).join('')}</div>` : ''}
           <div class="center"><a class="btn" href="explore.html">${t('home.exploreAll')}</a></div>`,
       };
     },
@@ -515,18 +512,18 @@
     }));
     const form = $('#contactForm');
     if (form) form.addEventListener('submit', submitForm);
-    $$('.grid img, .tile img, .mosaic img').forEach((img) => {
+    $$('.sel img, .grid img, .tile img, .mosaic img').forEach((img) => {
       if (img.complete) img.classList.add('in');
       else img.addEventListener('load', () => img.classList.add('in'), { once: true });
     });
     if (page === 'map') initMap();
+    fillSelection();
     layoutGrids();
     fillMosaic();
     fillTiles();
     fitSizes();
     watchGrids();
     initBanner();
-    initWide();
   }
 
   // banner slideshow
@@ -547,29 +544,38 @@
     show(0);
   }
 
-  // wide "selected work" slider with thumbnails
-  let wIdx = 0;
-  function initWide() {
-    const box = $('#wide');
-    if (!box) return;
-    const ws = $$('.w', box), th = $$('#thumbs img'), strip = $('#thumbs');
-    const show = (k) => {
-      wIdx = (k + ws.length) % ws.length;
-      ws.forEach((x, j) => (x.style.transform = `translateX(${(j - wIdx) * 100}%)`));
-      th.forEach((x, j) => x.classList.toggle('on', j === wIdx));
-      const p = lists.wide[wIdx];
-      $('#wcap').textContent = [tr(p.caption), p.location].filter(Boolean).join(' — ');
-      const tEl = th[wIdx];
-      if (tEl) strip.scrollTo({ left: tEl.offsetLeft - strip.clientWidth / 2 + tEl.clientWidth / 2, behavior: 'smooth' });
-      const nx = ws[(wIdx + 1) % ws.length]; if (nx) $('img', nx).loading = 'eager';
-    };
-    $$('[data-w]', box).forEach((b) => (b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); show(wIdx + +b.dataset.w); }));
-    th.forEach((x, j) => (x.onclick = () => show(j)));
-    onSwipe(box, (d) => show(wIdx + d));
-    show(0);
+  // Home selection: whole photos in rows that fill the full width, nothing cropped, no empty spaces.
+  // The photos keep their order; the rows are split so that their heights are as even as possible.
+  function fillSelection() {
+    $$('.sel').forEach((box) => {
+      const W = box.getBoundingClientRect().width;
+      if (!W) return;
+      const items = $$('.g-item', box);
+      const ratios = items.map((el) => parseFloat(el.style.getPropertyValue('--r')) || 1.5);
+      const gap = parseFloat(getComputedStyle(box).rowGap) || 0;
+      const ideal = W >= 800 ? 4 : W >= 520 ? 3 : 1.9; // how many times wider than tall a row should be
+      const best = [{ cost: 0 }];
+      for (let end = 1; end <= items.length; end++) {
+        let sum = 0;
+        best[end] = { cost: Infinity };
+        for (let from = end - 1; from >= 0; from--) {
+          sum += ratios[from];
+          const cost = best[from].cost + Math.log(sum / ideal) ** 2;
+          if (cost < best[end].cost) best[end] = { cost, from, sum };
+        }
+      }
+      const rows = [];
+      for (let end = items.length; end > 0; end = best[end].from) {
+        const { from, sum } = best[end];
+        const row = document.createElement('div');
+        row.className = 'sel-row';
+        row.style.height = `${(W - gap * (end - from - 1)) / sum}px`;
+        row.append(...items.slice(from, end));
+        rows.unshift(row);
+      }
+      box.replaceChildren(...rows);
+    });
   }
-
-
 
   // Justified rows: every row fills the width, keeping each photo's proportions.
   function layoutGrids() {
@@ -705,14 +711,14 @@
   }
 
   let resizeTimer;
-  const relayout = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layoutGrids(); fillMosaic(); fillTiles(); fitSizes(); }, 80); };
+  const relayout = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { fillSelection(); layoutGrids(); fillMosaic(); fillTiles(); fitSizes(); }, 80); };
   window.addEventListener('resize', relayout);
   // the gallery width can change after the first layout (fonts, scrollbar, window size): redo the rows
   const seenW = new WeakMap(); // react to width changes only (height changes come from our own layout)
   const gridWatch = window.ResizeObserver ? new ResizeObserver((entries) => {
     if (entries.some((e) => Math.round(e.contentRect.width) !== seenW.get(e.target) && seenW.set(e.target, Math.round(e.contentRect.width)))) relayout();
   }) : null;
-  const watchGrids = () => { if (gridWatch) { gridWatch.disconnect(); $$('.grid, .mosaic, .tiles').forEach((g) => gridWatch.observe(g)); } };
+  const watchGrids = () => { if (gridWatch) { gridWatch.disconnect(); $$('.sel, .grid, .mosaic, .tiles').forEach((g) => gridWatch.observe(g)); } };
 
 
   // open lightbox from any grid / map popup (event delegation)
@@ -723,7 +729,7 @@
     openLB(lists[a.dataset.list], +a.dataset.i);
   });
   // light protection against casual downloading
-  const protectedSel = 'img, .g-item, .lb, .banner, .tile, .wide, .thumbs';
+  const protectedSel = 'img, .g-item, .lb, .banner, .tile';
   document.addEventListener('contextmenu', (e) => { if (e.target.closest(protectedSel)) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (e.target.closest(protectedSel)) e.preventDefault(); });
 
