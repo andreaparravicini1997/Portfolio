@@ -1281,6 +1281,18 @@
           "coords": null,
           "featured": false
         },
+        "Tracks in the snow.jpeg": {
+          "caption": {
+            "en": "Tracks in the snow",
+            "it": "Tracce nella neve"
+          },
+          "location": "",
+          "tags": [
+            "landscape"
+          ],
+          "coords": null,
+          "featured": false
+        },
         "Live.jpeg": {
           "caption": {
             "en": "Live",
