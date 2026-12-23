@@ -698,10 +698,11 @@
       if (!rest || cols < 2) return;
       const last = tiles.slice(-rest);
       const base = Math.floor(cols / rest), extra = cols % rest;
+      const gap = parseFloat(getComputedStyle(g).columnGap) || 0, colW = (g.getBoundingClientRect().width - gap * (cols - 1)) / cols;
       last.forEach((el, k) => {
         const span = base + (k < extra ? 1 : 0);
         el.style.gridColumn = `span ${span}`;
-        el.style.aspectRatio = `${3 * span} / 2`;
+        el.style.aspectRatio = `${span * colW + (span - 1) * gap} / ${colW * 2 / 3}`; // same height as the other tiles
       });
     });
   }
