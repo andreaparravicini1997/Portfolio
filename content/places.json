@@ -1317,12 +1317,15 @@
             "en": "Smoke and neon",
             "it": "Fumo e neon"
           },
-          "location": "",
+          "location": "Nameless Music Festival, Barzio, Italy",
           "tags": [
             "night",
             "people"
           ],
-          "coords": null,
+          "coords": [
+            45.946,
+            9.468
+          ],
           "featured": false
         }
       }
