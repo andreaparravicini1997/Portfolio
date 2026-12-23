@@ -171,6 +171,8 @@ main { padding: 2rem var(--pad) 0; min-height: 60vh; }
 .gear { display: grid; grid-template-columns: max-content 1fr; gap: .7rem 2rem; margin: 0 0 2.4rem; }
 .gear dt { font: 500 12px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-top: .3rem; }
 .gear dd { margin: 0; font-size: 14.5px; }
+.ext { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.ext::after { content: " ↗"; font-size: .85em; }
 
 /* ------------------------------------------------------------ contact */
 .contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(2rem, 6vw, 5rem); }
@@ -204,6 +206,7 @@ main { padding: 2rem var(--pad) 0; min-height: 60vh; }
 .lb-cap { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: 1rem 5.5rem 1.6rem; min-height: 84px; }
 .lb-title { font: 500 13px/1.5 var(--sans); letter-spacing: .3em; text-transform: uppercase; }
 .lb-meta { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; opacity: .6; margin-top: .3rem; }
+.lb-shared { font-size: 12.5px; letter-spacing: .04em; margin-top: .35rem; opacity: .85; }
 .lb-right { text-align: right; }
 .lb-exif { font-size: 12.5px; opacity: .6; letter-spacing: .04em; }
 .lb-exif i { font-style: normal; margin: 0 .5rem; opacity: .5; }

@@ -238,6 +238,15 @@ for (const key of ['homeSlides', 'homeSelection']) {
   if (!Array.isArray(site[key])) continue;
   siteOut[key] = site[key].map((v) => [v, ref(v)]).filter(([v, id]) => known(id) || console.warn(`! ${key}: photo not found: ${v}`)).map(([, id]) => id);
 }
+// "featuredBy": who shared or published your photos. Shown on About; with "photo": "Folder/file.jpg"
+// the credit also appears under that photo when it is opened
+if (Array.isArray(site.featuredBy)) {
+  siteOut.featuredBy = site.featuredBy.map((f) => {
+    const id = f.photo ? ref(f.photo) : null;
+    if (id && !known(id)) console.warn(`! featuredBy: photo not found: ${f.photo}`);
+    return { ...f, photo: id && known(id) ? id : null };
+  });
+}
 // the email is written encoded, so robots scanning the site for addresses don't find it as plain text
 if (site.contact?.email) {
   siteOut.contact = { ...site.contact, emailEnc: Buffer.from(site.contact.email, 'utf8').toString('base64') };

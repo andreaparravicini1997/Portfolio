@@ -21,6 +21,7 @@
       'tag.landscape': 'Landscape', 'tag.street': 'Street', 'tag.architecture': 'Architecture', 'tag.wildlife': 'Wildlife',
       'tag.motorsport': 'Motorsport', 'tag.bw': 'Black & white', 'tag.people': 'People', 'tag.cycling': 'Cycling', 'tag.night': 'Night', 'tag.everyday': 'Everyday',
       'map.lead': 'Where the photos were taken.', 'map.open': 'Open gallery',
+      'about.featured': 'Featured by', 'lb.shared': 'Shared by {n} on {w}',
       'about.gear': 'Gear', 'about.cameras': 'Cameras', 'about.lenses': 'Lenses', 'about.cta': 'Get in touch',
       'contact.lead': 'Collaborations, editorial projects, prints, or just a hello: write to me.',
       'contact.name': 'Name', 'contact.email': 'Email', 'contact.subject': 'Subject', 'contact.message': 'Message',
@@ -42,6 +43,7 @@
       'tag.landscape': 'Paesaggio', 'tag.street': 'Street', 'tag.architecture': 'Architettura', 'tag.wildlife': 'Fauna',
       'tag.motorsport': 'Motorsport', 'tag.bw': 'Bianco e nero', 'tag.people': 'Persone', 'tag.cycling': 'Ciclismo', 'tag.night': 'Notte', 'tag.everyday': 'Quotidiano',
       'map.lead': 'Dove sono state scattate le foto.', 'map.open': 'Apri la galleria',
+      'about.featured': 'Pubblicato da', 'lb.shared': 'Condivisa da {n} su {w}',
       'about.gear': 'Attrezzatura', 'about.cameras': 'Fotocamere', 'about.lenses': 'Obiettivi', 'about.cta': 'Scrivimi',
       'contact.lead': 'Collaborazioni, progetti editoriali, stampe o anche solo un saluto: scrivimi.',
       'contact.name': 'Nome', 'contact.email': 'Email', 'contact.subject': 'Argomento', 'contact.message': 'Messaggio',
@@ -163,6 +165,7 @@
   }
   const tiles = () => `<div class="tiles">${data.places.map(placeTile).join('')}</div>`;
   const sec = (label) => `<div class="sec">${esc(label)}</div>`;
+  const extLink = (url, label) => (url ? `<a class="ext" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label));
   const lead = (text) => (text ? `<p class="lead">${esc(text)}</p>` : '');
 
   // ---------------------------------------------------------------- pages
@@ -250,6 +253,8 @@
           ${imgs[0] ? `<div class="about-img first" style="--c:${imgs[0].color}"><img src="${imgs[0].src}" alt="" draggable="false"></div>` : ''}
           <div class="about-text">
             ${paras.map((x) => `<p>${esc(x)}</p>`).join('')}
+            ${(data.site.featuredBy || []).length ? `${sec(t('about.featured'))}
+            <dl class="gear">${data.site.featuredBy.map((f) => `<dt>${esc([f.where, f.year].filter(Boolean).join(' '))}</dt><dd>${extLink(f.url, f.name)}</dd>`).join('')}</dl>` : ''}
             ${sec(t('about.gear'))}
             <dl class="gear">
               ${g.cameras.length ? `<dt>${t('about.cameras')}</dt><dd>${g.cameras.map(esc).join('<br>')}</dd>` : ''}
@@ -369,8 +374,10 @@
     const meta = [p.location, pl && tr(pl.title) !== p.location ? tr(pl.title) : '', date].filter(Boolean);
     const ex = p.exif;
     const exif = [ex.camera, ex.lens, ex.focal, ex.aperture, ex.shutter, ex.iso].filter(Boolean);
+    const shared = (data.site.featuredBy || []).filter((f) => f.photo === p.id)
+      .map((f) => `<div class="lb-shared">${extLink(f.url, t('lb.shared').replace('{n}', f.name).replace('{w}', f.where))}</div>`).join('');
     $('.lb-cap', lb.el).innerHTML = `
-      <div><div class="lb-title">${esc(tr(p.caption))}</div><div class="lb-meta">${meta.map(esc).join(' · ')}</div></div>
+      <div><div class="lb-title">${esc(tr(p.caption))}</div><div class="lb-meta">${meta.map(esc).join(' · ')}</div>${shared}</div>
       <div class="lb-right">${exif.length ? `<div class="lb-exif">${exif.map(esc).join('<i>·</i>')}</div>` : ''}
       <div class="lb-count">${lb.i + 1} / ${lb.list.length}</div></div>`;
     [lb.i - 1, lb.i + 1].forEach((j) => { const q = lb.list[(j + lb.list.length) % lb.list.length]; if (q) new Image().src = q.src; });
