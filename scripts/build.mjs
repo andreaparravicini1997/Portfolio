@@ -164,7 +164,7 @@ for (const p of data.places) {
   }
   if (!ids.length) continue; // an empty folder does not appear on the site
   const cover = ref(`${p.folder}/${p.cover}`);
-  placesOut.push({ slug: p.slug, title: p.title, year: p.year, coords: p.coords, intro: p.intro,
+  placesOut.push({ slug: p.slug, ...(p.oldSlugs ? { oldSlugs: p.oldSlugs } : {}), title: p.title, year: p.year, coords: p.coords, intro: p.intro,
     cover: ids.includes(cover) ? cover : ids[0], photos: ids });
 }
 
@@ -282,38 +282,139 @@ const versions = Object.fromEntries(['data/content.js', 'assets/app.js', 'assets
 const escAttr = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // picture shown when the link is shared (WhatsApp, Instagram, ...): a 1200x630 JPEG of the hero photo.
 // Apps need the full address of the picture, so "url" in site.json must be the site's address.
-let shareTags = '';
-if (siteOut.hero) {
-  const h = photos.find((x) => x.id === siteOut.hero);
-  const base = site.url ? site.url.replace(/\/*$/, '/') : '';
+const base = site.url ? site.url.replace(/\/*$/, '/') : '';
+const byId = Object.fromEntries(photos.map((x) => [x.id, x]));
+const localImg = (p) => path.join(OUT, p.src.split('?')[0]);
+const heroId = siteOut.hero || photos[0]?.id;
+let siteImage = null;
+if (heroId) {
   const rel = 'img/share.jpg';
   const dst = path.join(OUT, rel);
   expected.add(path.normalize(dst));
-  await sharp(path.join(OUT, h.src.split('?')[0])).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 84 }).toFile(dst);
-  shareTags = [['property', 'og:type', 'website'], ...(base ? [['property', 'og:url', base]] : []),
-    ['property', 'og:image', base + imgVer(rel)], ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
-    ['name', 'twitter:card', 'summary_large_image']]
-    .map(([k, n, v]) => `\n  <meta ${k}="${n}" content="${escAttr(v)}">`).join('');
+  await sharp(localImg(byId[heroId])).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 84 }).toFile(dst);
+  siteImage = { rel: imgVer(rel), w: 1200, h: 630 };
+}
+// ...and a small JPEG of every photo, for the link of that photo (many apps don't show WebP previews)
+for (const p of photos) {
+  const rel = p.src.split('?')[0].replace(/-\d+\.webp$/, '-share.jpg');
+  const dst = path.join(OUT, rel);
+  expected.add(path.normalize(dst));
+  if (!fs.existsSync(dst) || fs.statSync(dst).mtimeMs < fs.statSync(localImg(p)).mtimeMs) {
+    await sharp(localImg(p)).resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 78, mozjpeg: true }).toFile(dst);
+    made++;
+  }
+  const m = await sharp(dst).metadata();
+  p.share = { rel: imgVer(rel), w: m.width, h: m.height };
 }
 
-// page titles and descriptions (what Google and link previews show), from site.json
-const pageTitle = `${site.name || 'Portfolio'} — Photography`;
-const pageDesc = site.description || (site.statement && site.statement.en) || '';
-for (const f of fs.readdirSync(OUT).filter((x) => x.endsWith('.html'))) {
-  const file = path.join(OUT, f);
-  let html = fs.readFileSync(file, 'utf8');
+// ---- 5. pages: what Google and link previews read ------------------------------
+// Every page gets its own title, description, address and preview picture, plus a plain-text version
+// for readers that don't run scripts. Albums and photos get a page each: album/<slug>.html, photo/<slug>/<name>.html
+const siteName = site.name || 'Portfolio';
+const siteDesc = site.description || site.statement?.en || '';
+const both = (o) => [o?.en, o?.it !== o?.en ? o?.it : ''].filter(Boolean);
+const aboutText = siteOut.about?.text || {};
+const albumOf = (p) => placesOut.find((x) => x.slug === p.place);
+// "theme": true in places.json = the album is a subject (Speed, Moments), not a place on Earth
+const isTheme = (slug) => !!data.places.find((x) => x.slug === slug)?.theme;
+const placeName = (p) => [p.location, isTheme(p.place) ? '' : albumOf(p)?.title.en].filter(Boolean).filter((x, i, l) => l.findIndex((y) => y.includes(x)) === i).join(', ');
+const li = (href, text) => `<li><a href="${escAttr(href)}">${escAttr(text)}</a></li>`;
+const albumLinks = () => `<ul>${placesOut.map((x) => li(`album/${x.slug}.html`, both(x.title).join(' / '))).join('')}</ul>`;
+const photoLinks = (list) => `<ul>${list.map((p) => li(`photo/${p.id}.html`, both(p.caption).join(' / ') || p.id)).join('')}</ul>`;
+const paras = (l) => (aboutText[l] || []).map((x) => `<p lang="${l}">${escAttr(x)}</p>`).join('');
+const person = { '@type': 'Person', name: siteName, ...(base ? { url: base } : {}),
+  ...(site.contact?.instagram ? { sameAs: [`https://www.instagram.com/${site.contact.instagram}/`] } : {}) };
+
+function writePage(file, tpl, m) {
+  const depth = file.split('/').length - 1;
+  const url = base + (file === 'index.html' ? '' : file);
+  const ld = m.ld ? JSON.stringify({ '@context': 'https://schema.org', ...m.ld }).replace(/</g, '\\u003c') : '';
+  const tag = (kind, name, content) => (content ? `  <meta ${kind}="${name}" content="${escAttr(content)}">\n` : '');
+  const head = [
+    `  <title>${escAttr(m.title)}</title>\n`, tag('name', 'description', m.desc),
+    m.noindex ? tag('name', 'robots', 'noindex') : base ? `  <link rel="canonical" href="${escAttr(url)}">\n` : '',
+    file === 'index.html' ? tag('name', 'google-site-verification', site.googleVerification) : '',
+    tag('name', 'author', siteName), tag('property', 'og:site_name', siteName),
+    tag('property', 'og:title', m.title), tag('property', 'og:description', m.desc), tag('property', 'og:type', 'website'),
+    base ? tag('property', 'og:url', url) : '',
+    m.image ? tag('property', 'og:image', base + m.image.rel) + tag('property', 'og:image:width', m.image.w) + tag('property', 'og:image:height', m.image.h) : '',
+    tag('name', 'twitter:card', 'summary_large_image'),
+    ld ? `  <script type="application/ld+json">${ld}</script>\n` : '',
+  ].join('');
+  let html = tpl.replace(/\r\n/g, '\n')
+    // drop what an earlier build wrote
+    .replace(/ *<title>[^<]*<\/title>\n/, '')
+    .replace(/ *<meta (?:name|property)="(?:description|robots|author|google-site-verification|twitter:card|og:[^"]*)"[^>]*>\n/g, '')
+    .replace(/ *<link rel="canonical"[^>]*>\n/, '').replace(/ *<script type="application\/ld\+json">[^\n]*<\/script>\n/, '')
+    .replace(/ *<base [^>]*>\n/, '').replace(/ *<noscript>[\s\S]*?<\/noscript>\n/, '')
+    .replace(/( *<meta name="viewport"[^>]*>\n)/, (x) => (depth ? `  <base href="${'../'.repeat(depth)}">\n` : '') + x + head)
+    .replace(/(<div id="app"><\/div>\n)/, (x) => `${x}  <noscript>${m.text || ''}</noscript>\n`);
+  if (m.body) html = html.replace(/<body[^>]*>/, `<body ${m.body}>`);
   for (const [rel, v] of Object.entries(versions)) {
     html = html.replace(new RegExp(`((?:src|href)="${rel.replace('.', '\\.')})(\\?v=[^"]*)?"`, 'g'), `$1?v=${v}"`);
   }
-  html = html
-    .replace(/<title>[^<]*<\/title>/, `<title>${escAttr(pageTitle)}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escAttr(pageDesc)}$2`)
-    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escAttr(pageTitle)}$2`)
-    .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escAttr(pageDesc)}$2`)
-    .replace(/\s*<meta (?:property|name)="(?:og:type|og:url|og:image[^"]*|twitter:card)"[^>]*>/g, '')
-    .replace(/(<meta property="og:description"[^>]*>)/,
-      (m) => m + shareTags);
-  fs.writeFileSync(file, html);
+  const dst = path.join(OUT, file);
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
+  if (!fs.existsSync(dst) || fs.readFileSync(dst, 'utf8') !== html) fs.writeFileSync(dst, html);
+}
+const readPage = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
+const h1 = (x) => `<h1>${escAttr(x)}</h1>`, p1 = (x) => (x ? `<p>${escAttr(x)}</p>` : '');
+const nav = '<p><a href="index.html">Home</a> · <a href="places.html">Places</a> · <a href="explore.html">Explore</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></p>';
+
+const albumNames = placesOut.map((x) => x.title.en).join(', ');
+const pages = {
+  'index.html': { title: `${siteName} — Photography`, desc: siteDesc, text: h1(`${siteName} — Photography`) + p1(siteDesc) + paras('en') + paras('it') + albumLinks() + nav,
+    ld: { '@type': 'WebSite', name: siteName, ...(base ? { url: base } : {}), description: siteDesc, inLanguage: ['en', 'it'], author: person } },
+  'places.html': { title: `Places — ${siteName}`, desc: `Photo albums by ${siteName}: ${albumNames}.`, text: h1('Places') + albumLinks() + nav },
+  'explore.html': { title: `All photos — ${siteName}`, desc: `All ${photos.length} photos by ${siteName}: ${albumNames}.`, text: h1('All photos') + photoLinks(photos) + nav },
+  'map.html': { title: `Map — ${siteName}`, desc: `Where the photos of ${siteName} were taken: ${albumNames}.`, text: h1('Map') + albumLinks() + nav },
+  'about.html': { title: `About — ${siteName}`, desc: (aboutText.en || [siteDesc])[0], text: h1(`About ${siteName}`) + paras('en') + paras('it') + nav, ld: { '@type': 'ProfilePage', mainEntity: person } },
+  'contact.html': { title: `Contact — ${siteName}`, desc: `Contact ${siteName} for collaborations, editorial projects and prints.`, text: h1('Contact')
+    + (site.contact?.instagram ? `<p><a href="https://www.instagram.com/${escAttr(site.contact.instagram)}/">Instagram</a></p>` : '') + nav },
+  'place.html': { title: `${siteName} — Photography`, desc: siteDesc, noindex: true, text: albumLinks() }, // only for old links
+};
+for (const [f, m] of Object.entries(pages)) writePage(f, readPage(f), { image: siteImage, ...m });
+
+const generated = new Set();
+const tplAlbum = readPage('place.html');
+for (const pl of placesOut) {
+  const f = `album/${pl.slug}.html`, list = pl.photos.map((id) => byId[id]);
+  generated.add(path.normalize(path.join(OUT, f)));
+  writePage(f, tplAlbum, { title: `${pl.title.en} — ${siteName}`, desc: pl.intro?.en || `${pl.title.en}: ${list.length} photos by ${siteName}.`,
+    image: byId[pl.cover].share, body: `data-page="place" data-place="${pl.slug}"`,
+    text: h1(both(pl.title).join(' / ')) + both(pl.intro).map(p1).join('') + photoLinks(list) + nav,
+    ld: { '@type': 'ImageGallery', name: pl.title.en, description: pl.intro?.en || '', ...(base ? { url: base + f } : {}), author: person } });
+}
+for (const p of photos) {
+  const f = `photo/${p.id}.html`, name = p.caption.en || p.caption.it || 'Photo', where = placeName(p);
+  generated.add(path.normalize(path.join(OUT, f)));
+  const desc = `${name}${where ? ` — ${where}` : ''}. Photo by ${siteName}.`;
+  writePage(f, tplAlbum, { title: `${name} — ${siteName}`, desc, image: p.share,
+    body: `data-page="place" data-place="${albumOf(p) ? p.place : ''}" data-photo="${p.id}"`,
+    text: h1(both(p.caption).join(' / ')) + p1(desc) + `<img src="${p.src}" alt="${escAttr(name)}" width="${p.w}" height="${p.h}" style="max-width:100%;height:auto">`
+      + (albumOf(p) ? `<p><a href="album/${p.place}.html">${escAttr(albumOf(p).title.en)}</a></p>` : '') + nav,
+    ld: { '@type': 'ImageObject', name, description: desc, contentUrl: base + p.src.split('?')[0], width: p.w, height: p.h,
+      ...(p.exif.date ? { dateCreated: p.exif.date } : {}), ...(where ? { contentLocation: { '@type': 'Place', name: where } } : {}),
+      creator: person, creditText: siteName, copyrightNotice: `© ${siteName}`, ...(base ? { acquireLicensePage: `${base}contact.html` } : {}) } });
+}
+// pages of photos or albums that no longer exist
+for (const dir of ['album', 'photo']) {
+  const tidy = (d) => { if (!fs.existsSync(d)) return; for (const x of fs.readdirSync(d, { withFileTypes: true })) {
+    const f = path.join(d, x.name);
+    if (x.isDirectory()) { tidy(f); if (!fs.readdirSync(f).length) fs.rmdirSync(f); } else if (f.endsWith('.html') && !generated.has(path.normalize(f))) fs.unlinkSync(f);
+  } };
+  tidy(path.join(OUT, dir));
+}
+// list of all pages and pictures, for Google (needs "url" in site.json)
+if (base) {
+  const entry = (f, imgs = []) => `  <url><loc>${escAttr(base + f)}</loc>${imgs.map((p) => `<image:image><image:loc>${escAttr(base + p.src.split('?')[0])}</image:loc></image:image>`).join('')}</url>`;
+  fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${['', 'places.html', 'explore.html', 'map.html', 'about.html', 'contact.html'].map((f) => entry(f)).join('\n')}
+${placesOut.map((x) => entry(`album/${x.slug}.html`)).join('\n')}
+${photos.map((p) => entry(`photo/${p.id}.html`, [p])).join('\n')}
+</urlset>
+`);
 }
 
 // tab icon with the initials of the name

@@ -214,6 +214,9 @@ main { padding: 2rem var(--pad) 0; min-height: 60vh; }
 .lb-btn { position: absolute; z-index: 2; opacity: .6; transition: opacity .2s; padding: .8rem; }
 .lb-btn:hover { opacity: 1; }
 .lb-close { top: .8rem; right: 1rem; }
+.lb-share { top: .9rem; right: 4.2rem; }
+.lb-toast { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 500 12px/1 var(--sans); letter-spacing: .08em; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.lb-toast.on { opacity: 1; }
 .lb-prev { left: .8rem; top: 50%; transform: translateY(-50%); }
 .lb-next { right: .8rem; top: 50%; transform: translateY(-50%); }
 .lb.single .lb-prev, .lb.single .lb-next { display: none; }

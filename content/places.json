@@ -1077,6 +1077,11 @@
     {
       "folder": "Speed",
       "slug": "speed",
+      "theme": true,
+      "oldSlugs": [
+        "monza",
+        "il-lombardia-2026"
+      ],
       "title": {
         "en": "Speed",
         "it": "Velocità"
@@ -1219,11 +1224,15 @@
       }
     },
     {
-      "folder": "Varie",
-      "slug": "varie",
+      "folder": "Momenti",
+      "slug": "momenti",
+      "theme": true,
+      "oldSlugs": [
+        "varie"
+      ],
       "title": {
         "en": "Moments",
-        "it": "Varie"
+        "it": "Momenti"
       },
       "year": "",
       "coords": null,

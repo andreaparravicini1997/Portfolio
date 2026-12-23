@@ -21,7 +21,7 @@
       'tag.landscape': 'Landscape', 'tag.street': 'Street', 'tag.architecture': 'Architecture', 'tag.wildlife': 'Wildlife',
       'tag.motorsport': 'Motorsport', 'tag.bw': 'Black & white', 'tag.people': 'People', 'tag.cycling': 'Cycling', 'tag.night': 'Night', 'tag.everyday': 'Everyday',
       'map.lead': 'Where the photos were taken.', 'map.open': 'Open gallery',
-      'about.featured': 'Featured by', 'lb.shared': 'Shared by {n} on {w}',
+      'about.featured': 'Featured by', 'lb.shared': 'Shared by {n} on {w}', 'lb.link': 'Share this photo', 'lb.copied': 'Link copied',
       'about.gear': 'Gear', 'about.cameras': 'Cameras', 'about.lenses': 'Lenses', 'about.cta': 'Get in touch',
       'contact.lead': 'Collaborations, editorial projects, prints, or just a hello: write to me.',
       'contact.name': 'Name', 'contact.email': 'Email', 'contact.subject': 'Subject', 'contact.message': 'Message',
@@ -43,7 +43,7 @@
       'tag.landscape': 'Paesaggio', 'tag.street': 'Street', 'tag.architecture': 'Architettura', 'tag.wildlife': 'Fauna',
       'tag.motorsport': 'Motorsport', 'tag.bw': 'Bianco e nero', 'tag.people': 'Persone', 'tag.cycling': 'Ciclismo', 'tag.night': 'Notte', 'tag.everyday': 'Quotidiano',
       'map.lead': 'Dove sono state scattate le foto.', 'map.open': 'Apri la galleria',
-      'about.featured': 'Pubblicato da', 'lb.shared': 'Condivisa da {n} su {w}',
+      'about.featured': 'Pubblicato da', 'lb.shared': 'Condivisa da {n} su {w}', 'lb.link': 'Condividi questa foto', 'lb.copied': 'Link copiato',
       'about.gear': 'Attrezzatura', 'about.cameras': 'Fotocamere', 'about.lenses': 'Obiettivi', 'about.cta': 'Scrivimi',
       'contact.lead': 'Collaborazioni, progetti editoriali, stampe o anche solo un saluto: scrivimi.',
       'contact.name': 'Nome', 'contact.email': 'Email', 'contact.subject': 'Argomento', 'contact.message': 'Messaggio',
@@ -62,7 +62,11 @@
   const tr = (o) => (o && typeof o === 'object' ? o[lang] || o.en || '' : o || '');
   const tagName = (tag) => (I18N[lang]['tag.' + tag] ? t('tag.' + tag) : tag.charAt(0).toUpperCase() + tag.slice(1));
 
+  // "photo" pages (photo/<album>/<name>.html) show the album with that photo already open
+  const photoPage = document.body.dataset.photo || '';
   const page = document.body.dataset.page;
+  const albumUrl = (slug) => `album/${slug}.html`;
+  const photoUrl = (p) => `photo/${p.id}.html`;
   let data, byId, placeBySlug;
   const lists = {}; // photo lists used by the lightbox, by key
 
@@ -71,6 +75,7 @@
     sun: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
     moon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>',
     menu: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
+    share: '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4"/></svg>',
     close: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 5l14 14M19 5L5 19"/></svg>',
     left: '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M15 4l-8 8 8 8"/></svg>',
     right: '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 4l8 8-8 8"/></svg>',
@@ -126,7 +131,7 @@
   function grid(photos, key) {
     lists[key] = photos;
     return `<div class="grid">${photos.map((p, i) => `
-      <a href="#" class="g-item" data-list="${key}" data-i="${i}" style="--r:${(p.w / p.h).toFixed(4)};--c:${p.color}">
+      <a href="${photoUrl(p)}" class="g-item" data-list="${key}" data-i="${i}" style="--r:${(p.w / p.h).toFixed(4)};--c:${p.color}">
         ${pimg(p, `alt="${esc(tr(p.caption))}" loading="lazy" decoding="async"`)}
         <span class="g-cap">${esc(tr(p.caption))}${p.location ? `<small>${esc(p.location)}</small>` : ''}</span>
       </a>`).join('')}</div>`;
@@ -144,7 +149,7 @@
       let cls = r < 0.9 ? 'm-tall' : r > 1.95 ? 'm-pano' : 'm-wide';
       sinceBig++;
       if ((p.featured || p.id === bigId) && sinceBig >= 5 && cls !== 'm-pano') { cls += ' m-big'; sinceBig = 0; }
-      return `<a href="#" class="m-item ${cls}" data-list="${key}" data-i="${i}" style="--c:${p.color}">
+      return `<a href="${photoUrl(p)}" class="m-item ${cls}" data-list="${key}" data-i="${i}" style="--c:${p.color}">
         ${pimg(p, `alt="${esc(tr(p.caption))}" loading="lazy" decoding="async"`)}
         <span class="g-cap">${esc(tr(p.caption))}${p.location ? `<small>${esc(p.location)}</small>` : ''}</span></a>`;
     }).join('')}</div></div>`;
@@ -152,7 +157,7 @@
 
   function placeTile(p) {
     const c = byId[p.cover];
-    return `<a class="tile" href="place.html?p=${p.slug}" style="--c:${c.color}">
+    return `<a class="tile" href="${albumUrl(p.slug)}" style="--c:${c.color}">
       ${pimg(c, 'alt="" loading="lazy"')}
       <span class="lab">${p.year ? `<small>${esc(p.year)}</small>` : ''}<b>${esc(tr(p.title))}</b><em>${count(p.photos.length)} — ${t('home.view')}</em></span>
     </a>`;
@@ -200,21 +205,23 @@
     },
 
     place() {
-      const slug = new URLSearchParams(location.search).get('p');
+      const asked = new URLSearchParams(location.search).get('p');
+      const slug = document.body.dataset.place || data.places.find((p) => (p.oldSlugs || []).includes(asked))?.slug || asked;
       const i = data.places.findIndex((p) => p.slug === slug);
       if (i < 0) return { body: `<p class="lead">${t('place.notFound')}</p><a class="btn" href="places.html">${t('place.all')}</a>` };
       const p = data.places[i];
+      if (asked) { location.replace(new URL(albumUrl(p.slug), document.baseURI)); return { body: '' }; } // old link (place.html?p=...)
       const prev = data.places[(i - 1 + data.places.length) % data.places.length];
       const next = data.places[(i + 1) % data.places.length];
-      document.title = `${tr(p.title)} — ${data.site.name}`;
+      document.title = `${photoPage ? tr(byId[photoPage].caption) : tr(p.title)} — ${data.site.name}`;
       return {
         banner: banner([byId[p.cover]], tr(p.title), [p.year, count(p.photos.length)].filter(Boolean).join(' · '), null, 'place'),
         body: `${tr(p.intro) ? `<p class="intro">${esc(tr(p.intro))}</p>` : ''}
           ${mosaic(p.photos.map((id) => byId[id]), 'place', p.cover)}
           <nav class="pager">
-            <a href="place.html?p=${prev.slug}">‹ ${esc(tr(prev.title))}</a>
+            <a href="${albumUrl(prev.slug)}">‹ ${esc(tr(prev.title))}</a>
             <a href="places.html" class="muted">${t('place.all')}</a>
-            <a href="place.html?p=${next.slug}">${esc(tr(next.title))} ›</a>
+            <a href="${albumUrl(next.slug)}">${esc(tr(next.title))} ›</a>
           </nav>`,
       };
     },
@@ -321,18 +328,22 @@
     el.className = 'lb';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
-    el.innerHTML = `<button class="lb-btn lb-close">${I.close}</button>
+    el.innerHTML = `<button class="lb-btn lb-share">${I.share}<span class="lb-toast" role="status"></span></button><button class="lb-btn lb-close">${I.close}</button>
       <button class="lb-btn lb-prev">${I.left}</button><button class="lb-btn lb-next">${I.right}</button>
       <figure class="lb-fig"><div class="lb-imgwrap"><img class="lb-img" alt="" draggable="false"></div>
       <figcaption class="lb-cap"></figcaption></figure>`;
     document.body.appendChild(el);
     lb.el = el;
     $('.lb-close', el).onclick = closeLB;
+    $('.lb-share', el).onclick = shareLB;
     $('.lb-prev', el).onclick = () => stepLB(-1);
     $('.lb-next', el).onclick = () => stepLB(1);
     el.addEventListener('click', (e) => { if (e.target === el || e.target.classList.contains('lb-imgwrap')) closeLB(); });
     onSwipe(el, stepLB);
-    window.addEventListener('popstate', () => { if (el.classList.contains('open')) hideLB(); });
+    window.addEventListener('popstate', () => {
+      if (el.classList.contains('open')) hideLB();
+      else if (history.state?.lb && byId[hashId()]) openById(hashId()); // Forward button
+    });
     document.addEventListener('keydown', (e) => {
       if (!el.classList.contains('open')) return;
       if (e.key === 'Escape') closeLB();
@@ -342,8 +353,34 @@
   }
   function labelsLB() {
     $('.lb-close', lb.el).setAttribute('aria-label', t('ui.close'));
+    $('.lb-share', lb.el).setAttribute('aria-label', t('lb.link'));
+    $('.lb-share', lb.el).title = t('lb.link');
     $('.lb-prev', lb.el).setAttribute('aria-label', t('ui.prev'));
     $('.lb-next', lb.el).setAttribute('aria-label', t('ui.next'));
+  }
+  // while a photo is open its name is in the address (…#namibia/deadvlei): copying the address works too
+  const hashId = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } };
+  function setHash(how) {
+    try { history[how]({ lb: 1 }, '', `${location.href.split('#')[0]}#${lb.list[lb.i].id}`); } catch { /* not allowed on some local files */ }
+  }
+  function openById(id) {
+    const p = byId[id];
+    const list = Object.values(lists).find((l) => l.includes(p)) || data.places.find((x) => x.slug === p.place)?.photos.map((x) => byId[x]) || [p];
+    openLB(list, list.indexOf(p));
+  }
+  // the link of the open photo: the phone's share menu, or a copy on the computer
+  async function shareLB() {
+    const p = lb.list[lb.i];
+    const base = data.site.url ? data.site.url.replace(/\/*$/, '/') : new URL('.', document.baseURI).href;
+    const url = base + photoUrl(p);
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: `${tr(p.caption)} — ${data.site.name}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const toast = $('.lb-toast', lb.el);
+    try { await navigator.clipboard.writeText(url); toast.textContent = t('lb.copied'); } catch { prompt(t('lb.link'), url); return; }
+    toast.classList.add('on');
+    clearTimeout(lb.toast);
+    lb.toast = setTimeout(() => toast.classList.remove('on'), 2200);
   }
   function openLB(list, i) {
     lb.list = list; lb.i = i;
@@ -351,7 +388,8 @@
     lb.el.classList.toggle('single', list.length < 2);
     showLB();
     // one extra step in the browser history: the phone's Back button closes the photo, not the page
-    if (!lb.el.classList.contains('open')) history.pushState({ lb: 1 }, '');
+    if (!lb.el.classList.contains('open') && !history.state?.lb) setHash('pushState');
+    else setHash('replaceState');
     lb.el.classList.add('open');
     document.documentElement.classList.add('noscroll');
   }
@@ -361,7 +399,7 @@
     hideLB();
     if (history.state?.lb) history.back(); // remove the extra step added by openLB
   }
-  function stepLB(d) { if (lb.list.length < 2) return; lb.i = (lb.i + d + lb.list.length) % lb.list.length; showLB(); }
+  function stepLB(d) { if (lb.list.length < 2) return; lb.i = (lb.i + d + lb.list.length) % lb.list.length; showLB(); setHash('replaceState'); }
   function showLB() {
     const p = lb.list[lb.i];
     const img = $('.lb-img', lb.el);
@@ -415,7 +453,7 @@
       pts.push(p.coords);
       L.marker(p.coords, { icon: L.divIcon({ className: 'pin-photo', html: '<span></span>', iconSize: [14, 14] }) })
         .addTo(map)
-        .bindPopup(`<a href="#" class="map-pop" data-list="map" data-i="${i}"><img src="${p.thumb}" alt=""><strong>${esc(tr(p.caption))}</strong><small>${esc(p.location)}</small></a>`);
+        .bindPopup(`<a href="${photoUrl(p)}" class="map-pop" data-list="map" data-i="${i}"><img src="${p.thumb}" alt=""><strong>${esc(tr(p.caption))}</strong><small>${esc(p.location)}</small></a>`);
     });
     const placeMarkers = [];
     data.places.filter((p) => p.coords).forEach((p) => {
@@ -423,7 +461,7 @@
       const c = byId[p.cover];
       placeMarkers.push(L.marker(p.coords, { icon: L.divIcon({ className: 'pin-place', html: `<span>${esc(tr(p.title))}</span>`, iconSize: null }), zIndexOffset: 1000 })
         .addTo(map)
-        .bindPopup(`<a href="place.html?p=${p.slug}" class="map-pop"><img src="${c.thumb}" alt=""><strong>${esc(tr(p.title))}</strong><small>${count(p.photos.length)} · ${t('map.open')} →</small></a>`));
+        .bindPopup(`<a href="${albumUrl(p.slug)}" class="map-pop"><img src="${c.thumb}" alt=""><strong>${esc(tr(p.title))}</strong><small>${count(p.photos.length)} · ${t('map.open')} →</small></a>`));
     });
     // Labels of places close to each other (e.g. Monza and Il Lombardia) would overlap:
     // move a label up or down until it is free. A small dot keeps marking the exact spot.
@@ -732,7 +770,7 @@
   // open lightbox from any grid / map popup (event delegation)
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-list]');
-    if (!a) return;
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; // Ctrl+click opens the photo's page in a new tab
     e.preventDefault();
     openLB(lists[a.dataset.list], +a.dataset.i);
   });
@@ -750,4 +788,9 @@
   placeBySlug = Object.fromEntries(data.places.map((p) => [p.slug, p]));
   buildLightbox();
   render();
+  const wanted = byId[hashId()] ? hashId() : photoPage;
+  if (byId[wanted]) {
+    if (hashId() && !history.state?.lb) history.replaceState(null, '', location.href.split('#')[0]); // so Back closes the photo
+    openById(wanted);
+  }
 })();

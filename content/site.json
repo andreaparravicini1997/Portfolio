@@ -22,7 +22,7 @@
     "Giappone/A pagoda between the cedars.jpeg",
     "Namibia/Our shadows on the dune.jpg",
     "Namibia/Red line.jpg",
-    "Varie/Live.jpeg",
+    "Momenti/Live.jpeg",
     "Peru/A boat in the fog.jpg",
     "Giappone/Kimono.jpeg",
     "Peru/Alone in the highlands.jpg",
@@ -30,7 +30,7 @@
     "Namibia/Breakfast in the savannah.jpg",
     "Indonesia/Village street.jpeg",
     "Peru/Red Valley.jpg",
-    "Varie/By the lake.jpg"
+    "Momenti/By the lake.jpg"
   ],
   "banners": {
     "about": "Indonesia/Village street.jpeg"
@@ -57,8 +57,8 @@
     "Samsung Galaxy S22"
   ],
   "featuredBy": [
-    { "name": "Alison Wonderland", "where": "Instagram", "year": "2019", "url": "https://www.instagram.com/p/Byi0WdoDqbb/", "photo": "Varie/Live.jpeg" },
-    { "name": "Samsung Italia", "where": "Instagram", "year": "2018", "url": "https://www.instagram.com/p/Brhdy6_HULF/", "photo": "Varie/Tracks in the snow.jpeg" }
+    { "name": "Alison Wonderland", "where": "Instagram", "year": "2019", "url": "https://www.instagram.com/p/Byi0WdoDqbb/", "photo": "Momenti/Live.jpeg" },
+    { "name": "Samsung Italia", "where": "Instagram", "year": "2018", "url": "https://www.instagram.com/p/Brhdy6_HULF/", "photo": "Momenti/Tracks in the snow.jpeg" }
   ],
   "hideGear": [
     "OM System OM-3",
