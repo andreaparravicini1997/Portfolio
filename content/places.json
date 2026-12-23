@@ -1286,11 +1286,14 @@
             "en": "Tracks in the snow",
             "it": "Tracce nella neve"
           },
-          "location": "",
+          "location": "Livigno, Italy",
           "tags": [
             "landscape"
           ],
-          "coords": null,
+          "coords": [
+            46.5386,
+            10.1357
+          ],
           "featured": false
         },
         "Live.jpeg": {
@@ -1298,12 +1301,15 @@
             "en": "Live",
             "it": "Dal vivo"
           },
-          "location": "",
+          "location": "Nameless Music Festival, Barzio, Italy",
           "tags": [
             "night",
             "people"
           ],
-          "coords": null,
+          "coords": [
+            45.945,
+            9.466
+          ],
           "featured": false
         },
         "Smoke and neon.jpeg": {
